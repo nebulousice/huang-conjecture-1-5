@@ -1,0 +1,43 @@
+Final gate (stage 8), eremenko-skeleton-quad, run 2026-11-29 (UTC folder 20261129T042819Z)
+Fresh checkout: git worktree add --detach <scratch>/fg-wt 06d78a8 (outside the repository; 8199 files; removed afterwards with
+git worktree remove --force and git worktree prune). Python 3.12.10, numpy 2.5.5, scipy 1.18.1, mpmath 1.3.0, sympy 1.14.0
+(the versions recorded in prover/versions.txt and plans/P2/versions.txt). Nothing below was edited by hand.
+
+1. scripts/quote_check.py  (ledger ES-2; the documented command, run from targets/eremenko-skeleton-quad of the fresh checkout)
+   python -I scripts/quote_check.py PROOF.md src/huang.txt src/huang.html > <scratch>/quote_check.fresh.out      exit 0
+   cmp with scripts/out/2026-11-29-pass/quote_check.out (fresh checkout copy):  identical
+   cmp with scripts/out/2026-11-29-pass/quote_check.out (main working tree):    identical
+   sha256 dd014840a4fe074df621f63de49bd79fe85e683b181c44219899366cd46febeb  (equals the value in the pass MANIFEST.txt)
+   Result line: SUMMARY MATCH=144 MATCH-HTML=1 NOT-A-QUOTATION=114 UNEXPLAINED=0   (262 lines)
+   Input hashes in the fresh checkout:
+     b26330ae99439bd32f057872fec63bf9929670733828d4139805724728cd0306  scripts/quote_check.py   (as in the MANIFEST)
+     5b30af5185489eb8241fd6834042a92fea5239dc2e93eee0850a65061f4c9fe1  src/huang.txt            (as in the MANIFEST)
+     0170d6bee1270b193fcb0d41ef6f43ef02cbc1623c3578051dd7100c525fb660  src/huang.html           (as in the MANIFEST)
+     6e6ee17842543799c5c6c3d8a5fb13b83cf3e8a247170729cc26379f7e1350b2  PROOF.md                 (NOT as in the MANIFEST: CRLF copy)
+   PROOF.md: the committed blob (git cat-file blob HEAD:...) and the main working tree file have sha256
+     d5f6d27a3be6e6fbb01cbc3f80254bac3863478d94ef58b197c385a9aa95c49c  (the MANIFEST value; LF line endings).
+   The fresh checkout on this machine (core.autocrlf=true; .gitattributes has no rule for PROOF.md) has CRLF line endings;
+   with the carriage returns removed its sha256 is d5f6d27a... again. The script's output is the same for both.
+
+2. prover/kernel_check.py  (ledger ES-3, K1-K6; status numerical; run from prover/ of the fresh checkout: python kernel_check.py)
+   exit 0, "ALL CHECKS PASS", wall time 3 min 25 s
+   Output equals prover/kernel_check_out.txt after removal of carriage returns (diff: no difference)
+   sha256 (LF) 7c8bb8a8fcf6a7fe447df386a2f93ae33779bc0b955b7a5c17a00f6512e543fd, equal to the committed blob
+
+3. plans/P2/lemma_u_check.py  (ledger ES-3, the 4,800-circle run; status numerical; python lemma_u_check.py)
+   exit 0, wall time 6 s
+   The three output lines equal plans/P2/lemma_u_check_out.txt (diff: no difference; the rerun file here has one extra
+   last line "exit=0" added by the wrapper command, which the archived file does not have)
+
+4. plans/P2/summarize.py  (ledger ES-3, survey totals; aggregation of the archived survey records only)
+   python summarize.py run2_part1/survey_s*.jsonl survey_p2_s*.jsonl      (the command of plans/P2/LAB.md line 157)   exit 0
+   Output equals plans/P2/summary.txt after removal of carriage returns (diff: no difference)
+   TOTAL shapes 4822, pairs 10408, adj 9098, rsdA 0, B 1280, rsdB 0, zc_bad 1, upB_bad 36; FLAGS 37; records 4822
+
+Not rerun (skipped):
+   plans/P2/rsd_survey.py (the survey itself: 4,822 shapes with two Schwarz-Christoffel implementations; not cheap);
+   prover/diag_k4_trial172.py (replay of a discarded unfiltered run; numerical bookkeeping only, PROOF.md section 0 item 8);
+   plans/P2/identities_k.py, diag_a2zero.py, diag_bup.py, count_pairs.py (not used by the proof);
+   plans/P1/ scripts (evidence of ES-1a and ES-1b, which PROOF.md cites only as not used);
+   scripts/identities.py, rows.py, rsd_check.py, sc_ext.py, survey.py (earlier exploration; not cited by ES-2 or ES-3).
+No certificate exists or is needed: PROOF.md section 10 states that no step depends on a computation. No Lean files exist for this target.

@@ -1,0 +1,964 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsthm,array,booktabs,longtable}
+\usepackage[shortlabels]{enumitem}
+\usepackage{url}
+\usepackage[letterpaper,hmargin=1.1in,top=1.1in,bottom=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  hypertexnames=false,
+  pdftitle={Huang's Conjecture 1.5 on strict descent for convex polygons},
+  pdfauthor={Sukhraj Sachdeva}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{fact}[theorem]{Fact}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\capac}{Cap}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Cinf}{\mathbb{C}_\infty}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\rdg}[1]{\textup{(#1)}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro{\UrlBreaks}{\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9\do a\do b\do c\do d\do e\do f}\makeatother
+\raggedbottom
+
+\title[Huang's Conjecture 1.5]{Huang's Conjecture 1.5 on strict descent for convex polygons}
+\author{Sukhraj Sachdeva}
+\date{2026-11-29}
+\subjclass[2020]{Primary 31A15; Secondary 30C20, 31A05}
+\keywords{electrostatic skeleton, Green function, logarithmic potential, Schwarz reflection, convex polygon, strict descent condition}
+
+\begin{document}
+
+\begin{abstract}
+Let \(\Omega\) be a convex polygon with edges \(L_1,\dots,L_n\). Let \(g\) be the Green function of the complement of \(\Omega\) with pole at infinity, and let \(g_k=-g\circ\sigma_k\), where \(\sigma_k\) is the reflection in the line through \(L_k\). L.~Huang (arXiv:2604.03861) says that \(\Omega\) \emph{satisfies the strict descent condition} if, for any two distinct reflected functions \(g_i,g_j\) and any point \(z\) of the wedge cut out by the two edge lines with \(g_i(z)=g_j(z)\), parallel gradients \(\nabla g_i(z)\), \(\nabla g_j(z)\) always have negative inner product. His Theorem~1.4 states that this condition implies the existence of an electrostatic skeleton. His Conjecture~1.5 states that all convex polygons satisfy it.
+
+We prove that for every convex polygon, every pair \(i\ne j\) and every such point \(z\) at which both gradients exist, \(\nabla g_i(z)\) is not a positive multiple of \(\nabla g_j(z)\). Thus Theorem~\ref{thm:main} proves Huang's Conjecture~1.5 under the standard reading of its statement: \(\Omega\) is the open polygon, the vertices are the corners, points without a gradient are not tested, the dot is the Euclidean inner product, and \(g\) is the Green function (or a positive multiple of it, or it plus a constant). Combined with Huang's Theorem~1.4, this conditionally resolves the existence problem posed by E.~B.~Saff in 2003 for convex polygons: every convex polygon has an electrostatic skeleton, with the properties of its support stated in Theorem~1.4. The result is conditional on the proof of Theorem~1.4 in Huang's preprint, which we use as stated and have not independently checked. The main tool is an elementary lemma: the logarithmic potential of a finite positive Borel measure with compact support in a closed wedge of opening less than \(\pi\), not carried by either boundary ray, is strictly unimodal on the arc of every circle about the apex that lies outside the wedge.
+
+Under some literal readings the printed statement fails. If points of angle \(\pi\) may be listed as vertices and ``distinct'' means distinct indices, a vertex list satisfies the condition exactly when it lists no such point. If both gradients are required to exist at every point of the set, no convex polygon satisfies the condition, because neither gradient exists at the common vertex of two adjacent edges. Further readings are decided or listed as open. The consequence for skeletons takes Definition~1.3, the hypothesis of Theorem~1.4, in the standard reading.
+
+Disclosure: Human researcher assisted by AI systems during search, proof drafting, and verification. Internally audited and computationally verified, externally unrefereed.
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{Expert verification required.} Verified so far with: internal review of the full proof by AI referees on three models (Anthropic Claude Opus, Fable and Sonnet), in nine rounds on 2026-11-28 and 2026-11-29; a mechanical check of every quotation of the source; and numerical cross-checks, which are evidence only. Nothing is formalized in a proof assistant, and no step of the proof uses a computation. Section~\ref{sec:status} gives the review record in full, including its limits.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Electrostatic skeletons}\label{subsec:history}
+Let \(\Omega\) be a bounded domain in the plane. Huang \cite{huang26} describes an \emph{electrostatic skeleton} of \(\Omega\) as a positive measure inside \(\Omega\), supported on a set with no simple loops, which generates \(\partial\Omega\) as an equipotential curve. Equivalently, outside \(\Omega\) its logarithmic potential agrees with that of the equilibrium measure of \(\Omega\).
+
+According to Huang's account \cite[\S1.1]{huang26}, the question which sets have an electrostatic skeleton was first raised by E.~B.~Saff in 2003, who asked whether every convex polygon admits one. Huang's abstract attributes to Eremenko the conjecture that every convex polygon admits a unique electrostatic skeleton. Eremenko, Lundberg and Ramachandran \cite{elr13} proved that every simplex has an electrostatic skeleton. The article \cite{lr15} has the same title as \cite{elr13} but a different author list (Lundberg and Ramachandran); we list both. Huang credits Lundberg and Ramachandran \cite{lr15} with existence and uniqueness for triangles, and Lundberg and Totik \cite{lt13} with existence for regular polygons.
+
+Huang \cite{huang26} proves existence for convex kites (his Theorem~1.1) and for isosceles trapezoids (his Theorem~1.2). He then introduces a condition on a convex polygon, the \emph{strict descent condition} (his Definition~1.3). His Theorem~1.4 reads: ``Each polygon that satisfies the strict descent condition admits an electrostatic skeleton. Moreover, the support of the skeleton is piecewise analytic and consists of at most \(2n-3\) analytic curves and the measure is equivalent to \(\mathcal{H}^{1}\) on the support.'' Here \(n\) is the number of edges of the polygon, and \(\mathcal{H}^1\) is the one-dimensional Hausdorff measure. His Conjecture~1.5 states that all convex polygons satisfy the strict descent condition. This paper is about Conjecture~1.5.
+
+\subsection{The condition, informally}
+Let \(\Omega\) be a convex polygon with edges \(L_1,\dots,L_n\), and let \(g\) be the Green function of the complement of \(\Omega\) with pole at infinity. For each edge, reflect \(g\) across the line of the edge and change its sign; call the result \(g_k\). For two edges \(L_i\), \(L_j\), the two edge lines cut out a closed wedge (or strip) \(W_{i,j}\) containing \(\Omega\). Let \(S_{i,j}\) be the set of points of \(W_{i,j}\) where \(g_i=g_j\). The strict descent condition asks that, at every point of \(S_{i,j}\) where the two gradients are parallel, they point in opposite directions. Section~\ref{sec:setting} gives the precise objects and Huang's exact wording.
+
+\subsection{Main result}\label{subsec:main}
+Our main result (Theorem~\ref{thm:main}) is the following. For every convex polygon, every pair of distinct edges, and every point of \(S_{i,j}\) at which both gradients exist, \(\nabla g_i\) is \emph{not a positive multiple} of \(\nabla g_j\). Since both gradients are non-zero there, parallel gradients are then opposite, and the strict descent condition follows.
+
+The printed statement leaves several choices open: whether \(\Omega\) is open or closed, what counts as a vertex, what ``distinct'' means, what happens at points where a gradient does not exist, and which function \(g\) is. Under the standard choices, listed in Definition~\ref{def:standard}, Theorem~\ref{thm:main} is Conjecture~1.5. Section~\ref{sec:readings} examines the other choices. Under some of them the printed condition fails, or has no truth value (Propositions~\ref{prop:omega}, \ref{prop:vertices} and~\ref{prop:gradients}). The combinations we do not decide are listed there as open.
+
+\emph{Consequence: Saff's existence problem.} Theorem~\ref{thm:main} proves Huang's Conjecture~1.5 under the standard reading. Combined with Huang's Theorem~1.4 \cite{huang26}, it conditionally resolves the existence problem posed by E.~B.~Saff in 2003 for convex polygons (Section~\ref{subsec:history}): every convex polygon has an electrostatic skeleton, whose support is piecewise analytic and consists of at most \(2n-3\) analytic curves, with the measure equivalent to \(\mathcal{H}^1\) on the support. This consequence is conditional on the proof of Theorem~1.4 in Huang's preprint, which is unrefereed and which we use as stated without independently checking it; Section~\ref{sec:huang4} records the steps of that proof that this paper does not verify. Here Definition~1.3, the hypothesis of Theorem~1.4, is taken in the standard reading; under the literal readings in which the printed condition fails, the consequence does not follow.
+
+\subsection{How the proof goes}
+Fix two edges whose lines meet. Put the apex of their wedge at \(0\) and the wedge at \(\{0\le\arg z\le\delta\}\), with \(0<\delta<\pi\). The two reflections send a point \(z=re^{i\varphi}\) of the wedge to two points of the circle \(\abs{w}=r\), at the angles \(2\delta-\varphi\) and \(2\pi-\varphi\). Both lie on the arc outside the wedge. The derivatives of \(g_i\) and \(g_j\) in the rotational direction \(iz\) are the derivatives of \(g\) along that circle at these two angles (Lemma~\ref{lem:R}). At a point of \(S_{i,j}\), \(g\) takes equal values at the two angles.
+
+The key fact is that \(g\) is \emph{strictly unimodal} on that arc of the circle (Lemma~\ref{lem:U}). So two points with equal values lie on opposite sides of the maximum, where the derivatives have opposite signs. Hence the rotational derivatives of \(g_i\) and \(g_j\) have opposite signs, and the gradients are not positive multiples of each other (Theorem~\ref{thm:A}). Lemma~\ref{lem:U} holds for the logarithmic potential of any finite positive Borel measure with compact support in the wedge that is not carried by a boundary ray. Its proof is a computation with an explicit kernel: the derivative has fixed signs near the ends of the arc, and in the middle a common multiplier \(\lambda(\theta)\) makes every zero of the derivative a strict down-crossing.
+
+Pairs of parallel edges, and pairs with \(\delta\le\pi/2\), are handled by a separating line (Proposition~\ref{prop:E}). One point needs separate care: the common vertex of two adjacent edges. There neither gradient exists (Lemma~\ref{lem:V}), so the condition tests nothing there.
+
+\subsection{What is proved, and how}
+\begin{itemize}
+\item \emph{Proved by hand.} Every lemma, proposition and theorem of Sections~\ref{sec:setting}--\ref{sec:readings} and the checks of Section~\ref{sec:small}. They passed the internal review described in Section~\ref{sec:status}. A few classical facts are cited and not re-proved; each is labelled ``Fact'' and given with a reference. The full proof, with every reading worked out, is in the \emph{supplementary proof document}, the file \file{proof/PROOF.md} in the folder that accompanies this paper (Section~\ref{sec:compver}). The supplementary proof document and the scripts of Section~\ref{sec:compver}, with their archived outputs, are in the same repository or archive as this paper: in the folder that holds this paper, under its subfolders \file{proof/} and \file{reruns/}. One phrase of that document is corrected here: in its proof of the corner expansion (Lemma~\ref{lem:corner}), a slit disc is called star-shaped with respect to a point that the disc does not contain; the property actually used, which the document also states, is the one given in the proof of Lemma~\ref{lem:corner}. The supplementary proof document is the working file that was reviewed, so it uses its own labels for its lemmas and readings; Section~\ref{sec:status} maps them to the results of this paper. Its public copy is edited for wording only (no mathematical change); the reviewed version is kept in a private archive.
+\item \emph{Checked by computer.} A script checks every quotation of Huang's text in the supplementary proof document against a copy of the source. Numerical experiments agree with the lemmas. No proof step depends on any computation (Section~\ref{sec:compver}).
+\item \emph{Formalized.} Nothing (Section~\ref{sec:formal}).
+\item \emph{Conditional on Huang's preprint.} The consequence for electrostatic skeletons stated above uses Huang's Theorem~1.4 as stated; Section~\ref{sec:huang4} lists the steps of its proof that we have not checked. Like Theorem~1.4, it concerns existence.
+\end{itemize}
+
+\subsection{Credit lines}\label{sec:credit}
+\begin{enumerate}[(1)]
+\item \emph{The problem.} Conjecture~1.5 of L.~Huang \cite{huang26}, with his Definition~1.3 (the strict descent condition) and his Theorem~1.4. The question whether every convex polygon has an electrostatic skeleton was raised by E.~B.~Saff, as reported in \cite{elr13} and, with the year 2003, in \cite[\S1.1]{huang26}. Huang's abstract attributes to Eremenko the conjecture that every convex polygon admits a unique electrostatic skeleton.
+\item \emph{Earlier results on the problem.} Existence for simplices \cite{elr13}; existence and uniqueness for triangles, which Huang credits to \cite{lr15}; existence for regular polygons, which Huang credits to \cite{lt13}; existence for convex kites and isosceles trapezoids \cite[Theorems~1.1 and~1.2]{huang26}.
+\item \emph{Results used.} In non-strict form, the signs on the two side arcs in Lemma~\ref{lem:U} are the classical reflection (polarization) inequality \cite{wolontis52,baernstein-taylor76,brock-solynin00,baernstein19,dubinin14}; the strict form used here is an elementary sharpening (Remark~\ref{rem:polarization}). The kernel is a multiple of the Poisson kernel of the upper half-plane (Remark~\ref{rem:kernel}), and the common multiplier is a standard device (Remark~\ref{rem:multiplier}). Potential theory and conformal mapping are taken from \cite{ransford95,saff-totik97,garnett-marshall05,pommerenke92,driscoll-trefethen02}.
+\item \emph{This work} (2026-11-27 to 2026-11-29). The proof in this paper of Huang's Conjecture~1.5 under the standard reading (Theorem~\ref{thm:main}), through Lemma~\ref{lem:U}, Theorem~\ref{thm:A} and Proposition~\ref{prop:E}, is by the author, with AI assistance as disclosed below: the literature searches, the numerical experiments, the drafting of the proof and the internal review were carried out with AI systems (Anthropic Claude models). For the single down-crossing in Lemma~\ref{lem:U}(c), no source was found in the literature searches of 2026-11-28 and 2026-11-29; it may be folklore. The consequence for electrostatic skeletons is Huang's Theorem~1.4 applied to this result.
+\item Disclosure: Human researcher assisted by AI systems during search, proof drafting, and verification. Internally audited and computationally verified, externally unrefereed.
+\end{enumerate}
+
+\subsection{Organization}
+Section~\ref{sec:setting} fixes the objects and quotes Huang's statements. Section~\ref{sec:main} states the main theorem. Sections~\ref{sec:geometry}--\ref{sec:corner} prove the geometric and potential-theoretic lemmas. Sections~\ref{sec:rot}--\ref{sec:proofmain} prove the main theorem. Section~\ref{sec:readings} treats the other readings of the printed statement. Section~\ref{sec:small} checks the smallest cases by hand, and Section~\ref{sec:huang4} records what we do not assess. Sections~\ref{sec:compver}--\ref{sec:status} describe the computer checks, the absence of a formalization, and the review record.
+
+\section{Setting and Huang's statements}\label{sec:setting}
+
+\subsection{Polygons, edges and reflections}
+We identify \(\C\) with \(\R^2\), with the inner product \(\ip{a}{b}=\re(a\bar b)\). For a function \(h\) that is real-differentiable at \(z\), its \emph{gradient} \(\nabla h(z)\in\C\) is the vector with \(\dd h(z)\xi=\ip{\nabla h(z)}{\xi}\) for all \(\xi\in\C\). Unless we say otherwise, ``gradient'' means this two-sided gradient, of a function defined on a neighbourhood of \(z\) in \(\C\). We write \(\Cinf=\C\cup\{\infty\}\), and \(\Int A\) for the interior of a set \(A\).
+
+\begin{definition}\label{def:polygon}
+A \emph{convex polygon} is a compact convex set \(\Omega\subset\C\) with non-empty interior whose boundary is a closed polygonal curve with vertices \(z_1,\dots,z_n\). Here \(n\ge3\), the vertices are listed counter-clockwise with indices taken modulo \(n\), and the interior angle at \(z_k\) is \(\pi\alpha_k\) with \(0<\alpha_k<1\). So the vertices are exactly the corners of \(\Omega\). The orientation is our convention; nothing below depends on it.
+\end{definition}
+
+For each \(k\) we use the following notation.
+\begin{itemize}
+\item \(L_k=[z_{k-1},z_k]\) is the \(k\)-th \emph{edge}, and \(\ell_k\) is the line through it.
+\item \(\sigma_k\) is the reflection in \(\ell_k\). It is an affine isometric involution that fixes \(\ell_k\) pointwise. Its linear part \(S_k\) is a symmetric orthogonal matrix.
+\item \(H_k\) is the closed half-plane bounded by \(\ell_k\) that contains \(\Omega\).
+\end{itemize}
+
+\subsection{The exterior map and the Green function}
+Let \(D=\Cinf\setminus\Omega\). It is a simply connected domain of the Riemann sphere containing \(\infty\). By the Riemann mapping theorem there is a conformal map
+\[
+f\colon\{\abs{\zeta}>1\}\cup\{\infty\}\to D,\qquad f(\infty)=\infty .
+\]
+Any two such maps differ by a rotation \(\zeta\mapsto e^{i\alpha}\zeta\), because a conformal automorphism of \(\{\abs{\zeta}>1\}\cup\{\infty\}\) fixing \(\infty\) is a rotation. We fix one such \(f\). We use one classical theorem about its boundary behaviour.
+
+\begin{fact}[Carath\'eodory's theorem {\cite{pommerenke92}}]\label{fact:cara}
+A conformal map of the open unit disc onto a bounded domain whose boundary is a Jordan curve extends to a homeomorphism of the closed disc onto the closure of the domain.
+\end{fact}
+
+\begin{lemma}\label{lem:green}
+\begin{enumerate}[(a)]
+\item \(f(\zeta)=a\zeta+O(1)\) as \(\zeta\to\infty\), for a constant \(a\ne0\).
+\item \(f\) extends to a homeomorphism of \(\{\abs{\zeta}\ge1\}\) onto \(\C\setminus\Int\Omega\), mapping the unit circle onto \(\partial\Omega\).
+\item The function \(g=\log\abs{f^{-1}}\) on \(\C\setminus\Int\Omega\) does not depend on the choice of \(f\). It is harmonic on \(\C\setminus\Omega\), continuous on \(\C\setminus\Int\Omega\), equal to \(0\) on \(\partial\Omega\), and strictly positive on \(\C\setminus\Omega\). Moreover \(g(z)-\log\abs{z}\) is bounded near \(\infty\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) \(f\) has a simple pole at \(\infty\), since it is injective near \(\infty\) and \(f(\infty)=\infty\).
+
+(b) Fix \(c\in\Int\Omega\) and put \(\phi(w)=1/(f(1/w)-c)\) for \(0<\abs{w}<1\), and \(\phi(0)=0\). Then \(\phi\) is a conformal map of the unit disc onto \(M(D)\), where \(M(z)=1/(z-c)\). The set \(M(D)\) is a bounded domain, because \(\abs{z-c}\) is bounded below on \(D\setminus\{\infty\}\). Its boundary \(M(\partial\Omega)\) is a Jordan curve. By Fact~\ref{fact:cara}, \(\phi\) extends to a homeomorphism of the closed disc onto \(\overline{M(D)}\). Then \(f(\zeta)=c+1/\phi(1/\zeta)\) gives the extension.
+
+(c) Rotations do not change \(\abs{f^{-1}}\). The map \(f^{-1}\) is holomorphic and zero-free on \(\C\setminus\Omega\), so \(g=\re\log f^{-1}\) is harmonic there. By (b), \(f^{-1}\) is continuous on \(\C\setminus\Int\Omega\) and has modulus \(1\) on \(\partial\Omega\) and modulus \(>1\) off \(\Omega\). Finally (a) gives \(\abs{f^{-1}(z)}=\abs{z}/\abs{a}+O(1)\), so \(g(z)-\log\abs{z}\) is bounded near \(\infty\).
+\end{proof}
+
+We also put \(g=0\) on \(\Int\Omega\). These values are never used (Lemma~\ref{lem:G}(c) below). Section~\ref{subsec:whichg} shows that \(g\) is the Green function of \(D\) with pole at \(\infty\), and discusses which function Huang's \(g\) is.
+
+\subsection{Reflected functions, wedges and the set \texorpdfstring{\(S_{i,j}\)}{S\_ij}}
+\begin{definition}\label{def:objects}
+\begin{enumerate}[(a)]
+\item The \emph{Schwarz reflections} of \(g\) are the functions \(g_k=-g\circ\sigma_k\) on \(\C\).
+\item For \(i\ne j\), the \emph{wedge} \(W_{i,j}\) is the closed wedge cut out by \(\ell_i\) and \(\ell_j\) that contains \(\Omega\); it is a closed strip if \(\ell_i\parallel\ell_j\). By Lemma~\ref{lem:G}(b) below, \(W_{i,j}=H_i\cap H_j\). It is the closure of the component of \(\C\setminus(\ell_i\cup\ell_j)\) that contains \(\Int\Omega\). Its \emph{opening} is \(\delta=\delta_{i,j}\in[0,\pi)\), with \(\delta=0\) for a strip. When the lines meet, \(p=p_{i,j}\) denotes their intersection point, the \emph{apex}.
+\item \(S_{i,j}=\{z\in W_{i,j}\mid g_i(z)=g_j(z)\}\).
+\end{enumerate}
+\end{definition}
+
+The set \(S_{i,j}\) may be unbounded. Nothing below depends on its shape or size: the proof treats every point of \(S_{i,j}\), at every distance from \(\Omega\).
+
+\subsection{Huang's statements}\label{subsec:huang}
+We quote Huang \cite{huang26} from the arXiv HTML rendering of version~1 (a copy of it was used for the mechanical quotation check; see Section~\ref{sec:compver}). In his \S1.3 he takes a convex polygon \(\Omega\) with vertices \(z_1,\dots,z_n\) and edges \(L_1,\dots,L_n\) with \(L_i\cap L_{i+1}=\{z_i\}\). For an edge \([a,b]\) he sets
+\begin{equation}\label{eq:huangreflection}
+\tilde g(z)=-g\Bigl(a+\frac{b-a}{\overline{b-a}}\bigl(\overline{z-a}\bigr)\Bigr),
+\end{equation}
+and he writes \(g_i\) for the reflection of \(g\) with respect to \(L_i\). He defines \(W_{i,j}\) as follows: ``Note that given each pair of \(g_{i}\) and \(g_{j}\), we can extend both functions to the component of \(\C\setminus(\ell_{i}\cup\ell_{j})\) that contains \(\Omega\). We denote the closure of this component (in \(\C\)) by \(W_{i,j}\).'' He then sets \(S_{i,j}:=\{z\in W_{i,j}:g_{i}(z)=g_{j}(z)\}\). The condition and the conjecture read:
+
+\begin{quote}
+\textbf{Definition 1.3} (Condition of Strict Descent). We say a convex polygon \(\Omega\) satisfies the strict descent condition if given any two distinct Schwarz reflections \(g_i\) and \(g_j\), for any \(z\in S_{i,j}\) such that \(\nabla g_i(z)\) is parallel to \(\nabla g_j(z)\), we have \(\nabla g_i(z)\cdot\nabla g_j(z)<0\).
+
+\textbf{Conjecture 1.5.} All convex polygons satisfy the strict descent condition.
+\end{quote}
+
+\begin{lemma}\label{lem:huangreflection}
+For the edge \([a,b]=L_k\), in either order of its end points, the function \(\tilde g\) of \eqref{eq:huangreflection} is \(g_k=-g\circ\sigma_k\).
+\end{lemma}
+
+\begin{proof}
+Put \(u=(b-a)/\abs{b-a}\). Then \((b-a)/\overline{(b-a)}=u/\bar u=u^2\). The map \(\tau(z)=a+u^2\overline{(z-a)}\) is an anti-holomorphic isometry. It fixes \(a\), and it fixes \(b\), since \(\tau(b)=a+u^2\abs{b-a}\bar u=a+\abs{b-a}u=b\). An isometry of the plane fixing two distinct points is the identity or the reflection in the line through them. As \(\tau\) is anti-holomorphic, it is not the identity. So \(\tau=\sigma_k\), and \(\tilde g=-g\circ\sigma_k\).
+\end{proof}
+
+\section{The main theorem}\label{sec:main}
+
+The printed statement leaves several terms open. We first fix the standard reading. Section~\ref{sec:readings} treats the others.
+
+\begin{definition}[Standard reading]\label{def:standard}
+In the \emph{standard reading} of Definition~1.3 and Conjecture~1.5:
+\begin{enumerate}[(i)]
+\item Huang's \(\Omega\) is the open polygon \(\Int\Omega\), so that his phrase defining \(W_{i,j}\) gives the wedge of Definition~\ref{def:objects};
+\item the vertices are the corners, as in Definition~\ref{def:polygon}, and ``two distinct Schwarz reflections'' means two distinct indices \(i\ne j\) (under this reading of ``vertices'' this tests the same pairs as ``two distinct functions''; Proposition~\ref{prop:vertices});
+\item a point of \(S_{i,j}\) at which \(\nabla g_i\) or \(\nabla g_j\) does not exist is not tested;
+\item \(\nabla\) is the two-sided gradient;
+\item two non-zero vectors are \emph{parallel} if one is a real multiple of the other, and the dot is the Euclidean inner product \(\ip{\cdot}{\cdot}\);
+\item Huang's \(g\) is the Green function of \(D\) with pole at \(\infty\), which is the function \(g\) of Lemma~\ref{lem:green} (Proposition~\ref{prop:Gstd}).
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+Let \(\Omega\) be a convex polygon. For all \(i\ne j\) and every \(z\in S_{i,j}\) at which \(\nabla g_i(z)\) and \(\nabla g_j(z)\) exist, \(\nabla g_i(z)\) is not a positive multiple of \(\nabla g_j(z)\). Consequently, if the two gradients are parallel, then \(\ip{\nabla g_i(z)}{\nabla g_j(z)}<0\). That is, \(\Omega\) satisfies the strict descent condition, and Conjecture~1.5 holds, under the standard reading.
+\end{theorem}
+
+Theorem~\ref{thm:main} also holds under the further readings collected in Theorem~\ref{thm:summary}. Its proof combines two results. Theorem~\ref{thm:A} covers every pair of edges whose lines meet, and Proposition~\ref{prop:E} covers every pair with \(\delta\le\pi/2\), including parallel pairs. Table~\ref{tab:cover} shows which result covers which pair. The proof is in Section~\ref{sec:proofmain}.
+
+\begin{table}[ht]
+\caption{Which result covers which pair of distinct edges. The last column lists the points of \(S_{i,j}\) where the two-sided gradients do not exist.}\label{tab:cover}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Pair & Opening \(\delta\) & Theorem~\ref{thm:A} & Proposition~\ref{prop:E} & No gradient at \\
+\midrule
+adjacent, common vertex \(p\) & \((0,\pi)\), the interior angle at \(p\) & yes, on \(S_{i,j}\setminus\{p\}\) & also, if \(\delta\le\pi/2\) & \(p\) (Lemma~\ref{lem:V}) \\
+non-adjacent, lines meet & \((0,\pi)\) & yes, on all of \(S_{i,j}\), apex included (\(p\notin\Omega\)) & also, if \(\delta\le\pi/2\) & none \\
+non-adjacent, parallel lines & \(0\) & --- & yes, on all of \(S_{i,j}\) & none \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Adjacent edges are never parallel, since they share a vertex and lie on distinct lines (Lemma~\ref{lem:G}(a)). So every pair of distinct edges is in exactly one row. For \(n=3\) only the first row occurs.
+
+\begin{remark}\label{rem:why-V}
+The common vertex \(p\) of an adjacent pair lies in \(S_{i,j}\) (Lemma~\ref{lem:Gf}). If \(g_i\) and \(g_j\) were differentiable at \(p\) in the two-sided sense, both gradients would vanish there. Indeed \(p\) would be a global maximum of \(g_i\) on \(\C\), since \(g_i\le0=g_i(p)\). The condition would then fail if zero vectors counted as parallel. Lemma~\ref{lem:V} shows that this does not happen: neither gradient exists at \(p\).
+\end{remark}
+
+\section{Elementary geometry}\label{sec:geometry}
+
+\begin{lemma}\label{lem:G}
+Let \(\Omega\) be a convex polygon and \(i\ne j\).
+\begin{enumerate}[(a)]
+\item \(\ell_i\cap\Omega=L_i\). Distinct edges lie on distinct lines. Two distinct edges meet only if they are adjacent, and then only at their common vertex.
+\item If \(\ell_i\not\parallel\ell_j\), then \(H_i\cap H_j\) is a closed convex sector with apex \(p=\ell_i\cap\ell_j\) and opening \(\delta\in(0,\pi)\). It is bounded by a closed ray of \(\ell_i\) and a closed ray of \(\ell_j\) from \(p\), and these rays contain \(L_i\) and \(L_j\). If \(\ell_i\parallel\ell_j\), then \(H_i\cap H_j\) is the closed strip between the two lines. In both cases \(\Omega\subset H_i\cap H_j=W_{i,j}\).
+\item \(\sigma_iW_{i,j}\cap\Omega\subset L_i\). Hence, for \(z\in W_{i,j}\): \(\sigma_iz\notin\Int\Omega\), and \(\sigma_iz\in\Omega\) if and only if \(z\in L_i\).
+\item If the lines meet, then \(p\notin\Omega\) for a non-adjacent pair, and \(p\) is the common vertex for an adjacent pair.
+\item For \(z\in W_{i,j}\setminus L_i\), the function \(g_i\) is real-analytic on a neighbourhood of \(z\) in \(\C\), and \(\nabla g_i(z)=-S_i\nabla g(\sigma_iz)\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By convexity \(\Omega\) lies on one side of each edge line, so \(\Omega\subset H_i\). Every point of \(\ell_i\) has points of \(\C\setminus H_i\) arbitrarily close to it, so \(\ell_i\cap\Omega\subset\partial\Omega\). The set \(\ell_i\cap\Omega\) is a compact convex subset of \(\ell_i\) containing \(L_i=[z_{i-1},z_i]\), hence a segment. Suppose it contained a point of \(\ell_i\) beyond \(z_i\). Then it would contain points of \(\ell_i\cap\partial\Omega\) beyond \(z_i\) and arbitrarily close to \(z_i\). Near \(z_i\), \(\partial\Omega\) coincides with \(L_i\cup L_{i+1}\), because the other edges are compact and do not contain \(z_i\). So these points would lie on \(L_{i+1}\). Then \(L_{i+1}\) would contain two distinct points of \(\ell_i\), so \(\ell_{i+1}=\ell_i\), and the angle at \(z_i\) would be \(\pi\), contrary to \(\alpha_i<1\). The same argument applies at \(z_{i-1}\). So \(\ell_i\cap\Omega=L_i\). If \(\ell_i=\ell_j\), then \(L_i=\ell_i\cap\Omega=L_j\), so \(i=j\). The last claim holds because \(\partial\Omega\) is a simple closed polygonal curve.
+
+(b) If the lines meet at \(p\), the intersection of two closed half-planes whose boundary lines cross at \(p\) is a closed convex sector with apex \(p\), bounded by one closed ray of each line, with opening in \((0,\pi)\). Since \(\Omega\subset H_i\cap H_j\), we get \(L_i\subset\ell_i\cap H_j\), which is the boundary ray on \(\ell_i\); likewise for \(L_j\). Now let the lines be parallel; they are distinct by (a). If the two half-planes faced the same way, one would contain the other, say \(H_i\subset\Int H_j\). Then \(\ell_j\cap H_i=\emptyset\), contradicting \(\emptyset\ne L_j\subset\Omega\subset H_i\). So they face each other, and \(H_i\cap H_j\) is the strip between the lines. In both cases \(H_i\cap H_j\) is the closed wedge or strip cut out by \(\ell_i,\ell_j\) that contains \(\Omega\).
+
+(c) \(W_{i,j}\subset H_i\), so \(\sigma_iW_{i,j}\subset\sigma_iH_i\), the opposite closed half-plane, and \(\sigma_iH_i\cap H_i=\ell_i\). As \(\Omega\subset H_i\), (a) gives \(\sigma_iW_{i,j}\cap\Omega\subset\ell_i\cap\Omega=L_i\). Since \(L_i\subset\partial\Omega\), \(\sigma_iz\notin\Int\Omega\). If \(\sigma_iz\in\Omega\), then \(\sigma_iz\in L_i\subset\ell_i\), so \(z=\sigma_i(\sigma_iz)=\sigma_iz\in L_i\). Conversely, if \(z\in L_i\) then \(\sigma_iz=z\in\Omega\).
+
+(d) If \(p\in\Omega\), then \(p\in\ell_i\cap\ell_j\cap\Omega=L_i\cap L_j\) by (a). This set is empty for a non-adjacent pair, and for an adjacent pair it is the common vertex.
+
+(e) By (c), \(\sigma_iz\in\C\setminus\Omega\), an open set on which \(g\) is harmonic (Lemma~\ref{lem:green}), hence real-analytic. Since \(\sigma_i\) is an affine isometry, \(-g\circ\sigma_i\) is real-analytic near \(z\). The chain rule gives \(\nabla g_i(z)=-S_i^{T}\nabla g(\sigma_iz)=-S_i\nabla g(\sigma_iz)\).
+\end{proof}
+
+\section{The Green function as a logarithmic potential}\label{sec:potential}
+
+For a finite positive Borel measure \(\nu\) on \(\C\) with compact support, its \emph{logarithmic potential} is
+\[
+p_\nu(z)=\int\log\abs{z-x}\,\dd\nu(x).
+\]
+We represent \(g\) as such a potential minus a constant. The measure is the image of arc length on the unit circle under the exterior map \(f\), that is, the harmonic measure of \(D\) at \(\infty\).
+
+\begin{lemma}\label{lem:Pprime}
+Let \(a\) be the constant of Lemma~\ref{lem:green}(a), and let \(\omega\) be the image of the normalized arc-length measure \(\dd t/2\pi\) on \([0,2\pi)\) under \(t\mapsto f(e^{it})\). Then \(\omega\) is a Borel probability measure with \(\supp\omega=\partial\Omega\), and
+\begin{equation}\label{eq:Pprime}
+g(z)=p_\omega(z)-\log\abs{a}\qquad\text{for every }z\in\C\setminus\Omega .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The plan is to compute the mean of \(\log\abs{f-z}\) over circles \(\abs{\zeta}=R\) and let \(R\downarrow1\).
+
+By Lemma~\ref{lem:green}(b), \(f\) maps the unit circle homeomorphically onto \(\partial\Omega\). Arc length charges every non-empty relatively open subset of the circle, so \(\supp\omega=\partial\Omega\).
+
+Fix \(z\in\C\setminus\Omega\) and put \(\zeta_0=f^{-1}(z)\), so \(\abs{\zeta_0}>1\). Let \(b(\zeta)=(\zeta-\zeta_0)/(\bar\zeta_0\zeta-1)\). Its only pole \(1/\bar\zeta_0\) lies in the open unit disc, its only zero is the simple zero \(\zeta_0\), \(b(\infty)=1/\bar\zeta_0\), and \(\abs{b(\zeta)}=1\) for \(\abs{\zeta}=1\), because then \(\abs{\bar\zeta_0\zeta-1}=\abs{\zeta}\abs{\bar\zeta_0-\bar\zeta}=\abs{\zeta-\zeta_0}\). On \(\{\abs{\zeta}>1\}\) the function \(f-z\) has only the zero \(\zeta_0\), which is simple because \(f\) is injective. Hence
+\[
+\Phi(\zeta)=\frac{f(\zeta)-z}{\zeta\,b(\zeta)}
+\]
+is analytic and zero-free on \(\{\abs{\zeta}>1\}\), and \(\Phi(\zeta)\to a\bar\zeta_0\ne0\) as \(\zeta\to\infty\). It is continuous and zero-free on \(\{1\le\abs{\zeta}\le2\}\), because \(f\) is continuous there and \(f(\zeta)\in\partial\Omega\not\ni z\) for \(\abs{\zeta}=1\). So \(\log\abs{\Phi(1/w)}\) is harmonic on \(\abs{w}<1\), with value \(\log\abs{a\bar\zeta_0}\) at \(w=0\). The mean value property gives
+\[
+\frac1{2\pi}\int_0^{2\pi}\log\abs{\Phi(Re^{it})}\,\dd t=\log\abs{a}+\log\abs{\zeta_0}\qquad(R>1).
+\]
+As \(R\downarrow1\), \(\log\abs{\Phi}\) is uniformly continuous on the compact annulus \(\{1\le\abs{\zeta}\le2\}\). So the left side tends to
+\[
+\frac1{2\pi}\int_0^{2\pi}\log\abs{\Phi(e^{it})}\,\dd t=\frac1{2\pi}\int_0^{2\pi}\log\abs{f(e^{it})-z}\,\dd t=p_\omega(z),
+\]
+using \(\abs{e^{it}b(e^{it})}=1\). Since \(\log\abs{\zeta_0}=g(z)\), we get \(p_\omega(z)=\log\abs{a}+g(z)\).
+\end{proof}
+
+\begin{remark}\label{rem:equilibrium}
+A second representation uses the equilibrium measure \(\mu\) of the compact set \(\Omega\): \(g=p_\mu-I(\mu)\) on \(\C\setminus\Omega\), where \(I(\mu)=\iint\log\abs{z-x}\,\dd\mu(x)\,\dd\mu(z)\). Its proof uses standard facts of potential theory (Frostman's theorem and the extended maximum principle; see \cite{ransford95}, or \cite{saff-totik97,garnett-marshall05}), and it is written out in the supplementary proof document (Section~\ref{sec:compver}). Every argument below works with either measure. We use \(\omega\), because Lemma~\ref{lem:Pprime} needs only the exterior map and the mean value property.
+\end{remark}
+
+\begin{lemma}[Line condition]\label{lem:S}
+\(\supp\omega=\partial\Omega\subset\Omega\), and \(\omega(\C\setminus\ell)>0\) for every line \(\ell\).
+\end{lemma}
+
+\begin{proof}
+The first claim is Lemma~\ref{lem:Pprime}. Three consecutive vertices are not collinear, because the angle at the middle one lies in \((0,\pi)\). So some vertex \(z_m\) is not on \(\ell\). Then \(\C\setminus\ell\) is an open neighbourhood of \(z_m\in\supp\omega\), so it has positive measure.
+\end{proof}
+
+\begin{lemma}[Differentiation under the integral]\label{lem:D}
+Let \(\nu\) be a finite positive Borel measure with compact support \(F\), and \(U=p_\nu\).
+\begin{enumerate}[(a)]
+\item \(U\) is \(C^1\) on \(\C\setminus F\), with
+\begin{equation}\label{eq:gradU}
+\nabla U(z)=\int\frac{z-x}{\abs{z-x}^{2}}\,\dd\nu(x).
+\end{equation}
+\item For \(r>0\), the function \(G(\theta)=U(re^{i\theta})\) is \(C^2\) on the open set \(\Theta_r=\{\theta\in\R\mid re^{i\theta}\notin F\}\), and \(G^{(m)}(\theta)=\int\partial_\theta^m\log\abs{re^{i\theta}-x}\,\dd\nu(x)\) for \(m=1,2\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let \(\phi(t,x)\) be differentiable in a real parameter \(t\) on an interval, with \(\abs{\partial_t\phi(t,x)}\le K\) for all \(t\) there and all \(x\in F\). By the mean value theorem, the difference quotients of \(t\mapsto\phi(t,x)\) are bounded by \(K\), and they tend to \(\partial_t\phi(t,x)\). Since \(\nu(F)<\infty\), dominated convergence gives \(\frac{\dd}{\dd t}\int\phi(t,x)\,\dd\nu(x)=\int\partial_t\phi(t,x)\,\dd\nu(x)\). The derivatives are continuous by dominated convergence again, since the integrands are continuous in the parameter and uniformly bounded.
+
+For (a), fix \(z_0\notin F\) and let \(d=\dist(z_0,F)>0\). For \(\abs{z-z_0}<d/2\) and \(x\in F\) we have \(\abs{z-x}>d/2\), and \(\nabla_z\log\abs{z-x}=(z-x)/\abs{z-x}^2\) has modulus \(<2/d\). Apply the argument above to each coordinate of \(z\).
+
+For (b), write \(w=re^{i\theta}\) and let \(\theta\) range over a compact subinterval \(J\subset\Theta_r\), so \(\abs{w-x}\ge d_J>0\) for \(x\in F\). Then \(\partial_\theta\log\abs{w-x}=\re\bigl(iw/(w-x)\bigr)\) has modulus at most \(r/d_J\). Also \(\partial_\theta\bigl(iw/(w-x)\bigr)=xw/(w-x)^2\), so the second derivative has modulus at most \(r\max_F\abs{x}/d_J^2\). Apply the argument once for \(m=1\) and once more for \(m=2\).
+\end{proof}
+
+\begin{lemma}[Gradients]\label{lem:C}
+\begin{enumerate}[(a)]
+\item For \(u\in\C\setminus\Omega\),
+\[
+\nabla g(u)=\int\frac{u-x}{\abs{u-x}^{2}}\,\dd\omega(x)\ne0 .
+\]
+\item For \(i\ne j\) and \(z\in W_{i,j}\setminus L_i\),
+\begin{equation}\label{eq:gradgi}
+\nabla g_i(z)=\int\frac{\sigma_ix-z}{\abs{\sigma_ix-z}^{2}}\,\dd\omega(x)\ne0 .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The formula follows from \eqref{eq:Pprime} and Lemma~\ref{lem:D}(a), with \(F=\supp\omega\subset\Omega\not\ni u\). For non-vanishing, let \(q\) be the point of \(\Omega\) nearest to \(u\), and \(m=(u-q)/\abs{u-q}\). For \(x\in\Omega\) we have \(\ip{x-q}{u-q}\le0\), the characteristic property of the nearest point of a closed convex set. So \(\ip{u-x}{m}\ge\abs{u-q}>0\), and
+\[
+\ip{\nabla g(u)}{m}\ge\abs{u-q}\int\abs{u-x}^{-2}\,\dd\omega(x)>0 .
+\]
+
+(b) By Lemma~\ref{lem:G}(c), \(\sigma_iz\notin\Omega\). Since \(\sigma_i\) is an isometric involution, \(\abs{\sigma_iz-x}=\abs{z-\sigma_ix}\). So \eqref{eq:Pprime} gives \(g_i(z')=-\int\log\abs{z'-\sigma_ix}\,\dd\omega(x)+\log\abs{a}\) for \(z'\) near \(z\). The point \(z\) has positive distance from the compact set \(\sigma_i(\supp\omega)\subset\sigma_i\Omega\). Lemma~\ref{lem:D}(a), applied to the image measure of \(\omega\) under \(\sigma_i\), gives the formula. Non-vanishing follows from Lemma~\ref{lem:G}(e) and (a), since \(S_i\) is invertible.
+\end{proof}
+
+\begin{lemma}\label{lem:Gf}
+Let \(i\ne j\). Then \(S_{i,j}\cap(L_i\cup L_j)\subset L_i\cap L_j\). So \(S_{i,j}\setminus(L_i\cup L_j)\) is \(S_{i,j}\) minus the common vertex for an adjacent pair, and all of \(S_{i,j}\) otherwise. If the lines meet, then \(p\in S_{i,j}\).
+\end{lemma}
+
+\begin{proof}
+Let \(z\in S_{i,j}\cap L_i\). Then \(g_i(z)=-g(z)=0\), because \(g=0\) on \(\partial\Omega\). So \(g(\sigma_jz)=-g_j(z)=0\). Since \(g>0\) on \(\C\setminus\Omega\) (Lemma~\ref{lem:green}(c)), \(\sigma_jz\in\Omega\), hence \(z\in L_j\) by Lemma~\ref{lem:G}(c) applied to \(j\). The case \(z\in L_j\) is the same. If the lines meet, then \(\sigma_ip=\sigma_jp=p\), so \(g_i(p)=g_j(p)\), and \(p\in W_{i,j}\).
+\end{proof}
+
+\section{No gradient at the common vertex of adjacent edges}\label{sec:corner}
+
+This section shows that the only point excluded by Lemma~\ref{lem:Gf} is never tested. Let \((i,j)\) be an adjacent pair with common vertex \(p=z_k\), and \(W=W_{i,j}\). Near \(z_k\), \(\Omega\) coincides with the sector \(W\). Put \(\beta_k=1-\alpha_k\in(0,1)\). Call a unit vector \(d\) \emph{strictly exterior} at \(z_k\) if its direction lies outside the closed sector of directions of \(\Omega\) at \(z_k\).
+
+\begin{lemma}\label{lem:V}
+\begin{enumerate}[(a)]
+\item \(g_i\) is not differentiable at \(p\), neither as a function on a neighbourhood of \(p\) in \(\C\) nor in the one-sided sense as a function on \(W\). The same holds for \(g_j\).
+\item For every strictly exterior \(d\), \(g(z_k+sd)/s\to+\infty\) as \(s\downarrow0\). More precisely, \(g(z_k+sd)\) is bounded above and below by positive multiples of \(s^{1/(1+\beta_k)}\) for small \(s>0\).
+\item \(\abs{\nabla g_i(y)}\to\infty\) as \(y\to p\) with \(y\in W\setminus L_i\), and \(\abs{\nabla g_j(y)}\to\infty\) as \(y\to p\) with \(y\in W\setminus L_j\).
+\end{enumerate}
+\end{lemma}
+
+The proof rests on the behaviour of \(f\) near the preimage of the corner. Let \(\zeta_k=f^{-1}(z_k)\), a point of the unit circle. We write \(x\asymp y\) when \(x/y\) is bounded above and below by positive constants.
+
+\begin{lemma}[Local form]\label{lem:localform}
+There are \(r_0\in(0,1)\), a branch of \((s-\zeta_k)^{\beta_k}\) on \(\{\abs{s}>1\}\cap B\), where \(B=\{\abs{s-\zeta_k}<r_0\}\), and a function \(h\) analytic and zero-free on \(B\), such that
+\[
+f'(s)=(s-\zeta_k)^{\beta_k}h(s)\qquad\text{on }\{\abs{s}>1\}\cap B .
+\]
+\end{lemma}
+
+\begin{proof}
+Two independent routes give this.
+
+\emph{Route 1 (exterior Schwarz--Christoffel formula \cite{driscoll-trefethen02}).} One has \(f'(\zeta)=A\zeta^{-2}\prod_m(\zeta-\zeta_m)^{\beta_m}\), with a constant \(A\ne0\), distinct prevertices \(\zeta_m\) on the unit circle, \(\beta_m=1-\alpha_m\) and \(\sum_m\beta_m=2\). Take \(r_0\) smaller than the distance from \(\zeta_k\) to every other prevertex. The factors \(s^{-2}\) and \((s-\zeta_m)^{\beta_m}\), \(m\ne k\), are analytic on \(B\). A different branch of \((s-\zeta_k)^{\beta_k}\) on the connected set \(\{\abs{s}>1\}\cap B\) changes only a constant factor of modulus \(1\), which goes into \(h\). So \(h\) is a non-zero constant times \(s^{-2}\prod_{m\ne k}(s-\zeta_m)^{\beta_m}\), which is zero-free on \(B\).
+
+\emph{Route 2 (Carath\'eodory's theorem and the reflection principle; no Schwarz--Christoffel formula).} Near \(z_k\), \(\C\setminus\Int\Omega\) coincides with a closed exterior sector \(\{z_k+\rho e^{i\theta}\mid\rho\ge0,\ \kappa_0\le\theta\le\kappa_0+(1+\beta_k)\pi\}\), whose two boundary rays contain the edges at \(z_k\). By continuity of \(f\) at \(\zeta_k\) (Lemma~\ref{lem:green}(b)), choose \(r_1\in(0,1)\) such that \(f\) maps \(B_1\cap\{\abs{\zeta}\ge1\}\), \(B_1=\{\abs{\zeta-\zeta_k}<r_1\}\), into that neighbourhood. Put \(\varphi=\bigl(e^{-i\kappa_0}(f-z_k)\bigr)^{1/(1+\beta_k)}\) there, with the branch of the power that maps \(\{\rho e^{i\theta}\mid0\le\theta\le(1+\beta_k)\pi\}\) onto the closed upper half-plane. Then \(\varphi\) is continuous and injective on \(B_1\cap\{\abs{\zeta}\ge1\}\), analytic on \(B_1\cap\{\abs{\zeta}>1\}\) with values in the open upper half-plane, and real on the arc \(B_1\cap\{\abs{\zeta}=1\}\). By the Schwarz reflection principle across the circle, \(\varphi(\zeta):=\overline{\varphi(1/\bar\zeta)}\) for \(\abs{\zeta}<1\) extends \(\varphi\) analytically to a neighbourhood \(B_2\subset B_1\) of \(\zeta_k\). The extension is injective, because the two halves go into the open upper and the open lower half-planes and the arc goes injectively into \(\R\). An injective analytic function has non-vanishing derivative, so \(\varphi(\zeta)=(\zeta-\zeta_k)q(\zeta)\) with \(q\) analytic and zero-free on a disc \(B\subset B_2\) about \(\zeta_k\). On \(\{\abs{s}>1\}\cap B\), \(f-z_k=e^{i\kappa_0}\varphi^{1+\beta_k}\), so \(f'=(1+\beta_k)e^{i\kappa_0}\varphi^{\beta_k}\varphi'\). Two continuous \(\beta_k\)-th powers of one zero-free function on a connected set differ by a constant of modulus \(1\), so \(\varphi^{\beta_k}=(s-\zeta_k)^{\beta_k}q^{\beta_k}\) up to such a constant, with \(q^{\beta_k}\) analytic on \(B\) through a branch of \(\log q\). This is the local form, with \(h\) a non-zero constant times \(q^{\beta_k}\varphi'\), which is zero-free on \(B\).
+\end{proof}
+
+\begin{lemma}[Corner expansion]\label{lem:corner}
+Write \(\zeta-\zeta_k=\zeta_kte^{i\psi}\) with \(t>0\) and \(\psi\in(-\pi,\pi)\), and take the branch of \((\zeta-\zeta_k)^{1+\beta_k}\) fixed in the proof below. Then
+\[
+ f(\zeta)-z_k=\frac{h(\zeta_k)}{1+\beta_k}(\zeta-\zeta_k)^{1+\beta_k}\bigl(1+o(1)\bigr)
+\]
+uniformly as \(\zeta\to\zeta_k\) with \(\abs{\zeta}\ge1\). In polar form, \(\abs{f(\zeta)-z_k}\asymp t^{1+\beta_k}\) and \(\arg(f(\zeta)-z_k)=\chi_k+(1+\beta_k)\psi+o(1)\) modulo \(2\pi\), with the constant \(\chi_k=\arg h(\zeta_k)+(1+\beta_k)\arg\zeta_k\).
+\end{lemma}
+
+\begin{proof}
+Let \(B^\ast=B\setminus\{\zeta_k(1-t)\mid0\le t<r_0\}\) be \(B\) slit along the inward radius. The slit, apart from its end point \(\zeta_k\), lies in the open unit disc, so \(B\cap\{\abs{s}\ge1\}\setminus\{\zeta_k\}\subset B^\ast\). On \(B^\ast\) write \(s-\zeta_k=\zeta_kte^{i\psi}\) with \(t>0\), \(\psi\in(-\pi,\pi)\), and take the branch \((s-\zeta_k)^{\beta}=t^{\beta}e^{i\beta(\arg\zeta_k+\psi)}\) for each real \(\beta\); we take the local form with this branch. Then the right side of the local form continues \(f'\) analytically to \(B^\ast\). Every segment from \(\zeta_k\) to a point of \(B^\ast\), apart from its initial endpoint, lies in \(B^\ast\): it lies in the disc \(B\), on a ray from \(\zeta_k\) other than the slit. Also, \(f'\) is bounded near \(\zeta_k\) since \(\beta_k>0\). Hence \(F(\zeta)=z_k+\int_{[\zeta_k,\zeta]}f'(s)\,\dd s\) is analytic on \(B^\ast\), continuous at \(\zeta_k\) with \(F(\zeta_k)=z_k\), and \(F'=f'\). On the connected set \(\{\abs{\zeta}>1\}\cap B\), \(f-F\) is constant, and the constant is \(0\) because both tend to \(z_k\) at \(\zeta_k\). By continuity \(f=F\) on \(B\cap\{\abs{\zeta}\ge1\}\). Substituting \(s=\zeta_k+u(\zeta-\zeta_k)\), \(u\in(0,1]\),
+\begin{equation}\label{eq:corner}
+f(\zeta)-z_k=(\zeta-\zeta_k)^{1+\beta_k}\int_0^1u^{\beta_k}h\bigl(\zeta_k+u(\zeta-\zeta_k)\bigr)\,\dd u=\frac{h(\zeta_k)}{1+\beta_k}(\zeta-\zeta_k)^{1+\beta_k}\bigl(1+o(1)\bigr)
+\end{equation}
+uniformly as \(\zeta\to\zeta_k\) with \(\abs{\zeta}\ge1\). In polar form, \(\abs{f(\zeta)-z_k}\asymp t^{1+\beta_k}\) and \(\arg(f(\zeta)-z_k)=\chi_k+(1+\beta_k)\psi+o(1)\) modulo \(2\pi\), with the constant \(\chi_k=\arg h(\zeta_k)+(1+\beta_k)\arg\zeta_k\).
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:V}]
+(a) For \(\abs{\psi}<\pi/2\) and small \(t>0\), put \(\zeta(t)=\zeta_k(1+te^{i\psi})\), so \(\abs{\zeta(t)}>1\), and \(y(t)=f(\zeta(t))\notin\Omega\). By \eqref{eq:corner}, \(\abs{y(t)-z_k}\asymp t^{1+\beta_k}\), \(g(y(t))=\log\abs{\zeta(t)}=t\cos\psi+O(t^2)\), and \(\arg(y(t)-z_k)\to\chi_k+(1+\beta_k)\psi\). As \(\psi\) runs over \((-\pi/2,\pi/2)\), these limit directions fill an open arc of length \((1+\beta_k)\pi=(2-\alpha_k)\pi\). Every limit direction lies in the closed exterior arc at \(z_k\), which has the same length. Hence the limit directions fill the open exterior arc. This open arc contains the directions strictly inside \(\sigma_iW\) at \(p\), which form an open subsector of the exterior angle because \(\delta<2\pi-\delta\).
+
+Choose \(\psi\) whose limit direction is strictly inside \(\sigma_iW\). Then for small \(t\), \(y(t)\in\Int\sigma_iW\), so \(y'(t):=\sigma_iy(t)\in\Int W\) and \(y'(t)\to p\), while
+\[
+\frac{\abs{g_i(y'(t))-g_i(p)}}{\abs{y'(t)-p}}=\frac{g(y(t))}{\abs{y(t)-z_k}}\asymp t^{-\beta_k}\to\infty .
+\]
+But differentiability of \(g_i\) at \(p\), two-sided or one-sided within \(W\), gives \(\abs{g_i(y')-g_i(p)}=O(\abs{y'-p})\) for \(y'\in W\) near \(p\). This is a contradiction. The same argument with \(\sigma_j\) gives the claim for \(g_j\).
+
+(b) By the proof of (a), the open exterior arc at \(z_k\) is \(\{\chi_k+(1+\beta_k)\psi\mid\abs{\psi}<\pi/2\}\) modulo \(2\pi\). So a strictly exterior \(d\) has direction \(\chi_k+(1+\beta_k)\psi_d\) for some \(\psi_d\in(-\pi/2,\pi/2)\). For small \(s>0\), \(y_s:=z_k+sd\notin\Omega\). Put \(\zeta_s=f^{-1}(y_s)=\zeta_k(1+t_se^{i\psi_s})\) with \(t_s>0\), \(\psi_s\in(-\pi,\pi)\); then \(\zeta_s\to\zeta_k\). The condition \(\abs{\zeta_s}>1\) means \(\cos\psi_s>-t_s/2\), so \(\abs{\psi_s}<\pi/2+\arcsin(t_s/2)\). The corner expansion gives \(s\asymp t_s^{1+\beta_k}\) and \((1+\beta_k)(\psi_s-\psi_d)\to0\) modulo \(2\pi\). Since \(\abs{\psi_s-\psi_d}<\pi+2\arcsin(t_s/2)\) and \(\beta_k<1\), for small \(s\) we have \((1+\beta_k)\abs{\psi_s-\psi_d}\le2\pi-\eta\) for a fixed \(\eta>0\). So in fact \(\psi_s\to\psi_d\), \(\cos\psi_s\to\cos\psi_d>0\), and
+\[
+g(y_s)=\log\abs{\zeta_s}=\tfrac12\log\bigl(1+2t_s\cos\psi_s+t_s^2\bigr)\asymp t_s\asymp s^{1/(1+\beta_k)} .
+\]
+So \(g(y_s)/s\asymp s^{-\beta_k/(1+\beta_k)}\to\infty\).
+
+(c) On \(\C\setminus\Omega\), \(g=\re\log f^{-1}\). For \(\varpi=\re\Phi\) with \(\Phi\) analytic, \(\dd\varpi(z)\xi=\re(\Phi'(z)\xi)=\ip{\overline{\Phi'(z)}}{\xi}\). So, for \(u=f(\zeta)\notin\Omega\) with \(\zeta\in B\),
+\[
+\nabla g(u)=\overline{\bigl(1/(\zeta f'(\zeta))\bigr)},\qquad \abs{\nabla g(u)}=\frac{1}{\abs{\zeta}\,\abs{\zeta-\zeta_k}^{\beta_k}\,\abs{h(\zeta)}} .
+\]
+For \(y\in W\setminus L_i\), \(u=\sigma_iy\notin\Omega\) (Lemma~\ref{lem:G}(c)) and \(\abs{\nabla g_i(y)}=\abs{\nabla g(\sigma_iy)}\) (Lemma~\ref{lem:G}(e)). As \(y\to p\), \(u\to z_k\), so \(\zeta=f^{-1}(u)\to\zeta_k\), \(\abs{h(\zeta)}\to\abs{h(\zeta_k)}\ne0\), and the right side tends to \(\infty\) because \(\beta_k>0\). The same holds for \(g_j\). At a point \(y\in L_i\setminus\{p\}\) near \(p\), \(\zeta_0=f^{-1}(y)\ne\zeta_k\) lies on the unit circle in \(B\). The continuation of \(f'\) to \(B^\ast\) is non-zero near \(\zeta_0\), so \(f\) continues conformally across the circle near \(\zeta_0\). Hence \(g\) is real-analytic up to the edge from outside, the one-sided gradient of \(g_i|_W\) at \(y\) is \(-S_i\) times the boundary value of \(\nabla g\), and the same formula and the same limit hold.
+\end{proof}
+
+\section{The rotational criterion}\label{sec:rot}
+
+\begin{remark}[Invariance under isometries]\label{rem:isometry}
+Definition~1.3 with the two-sided gradient is invariant under isometries \(T\) of the plane. The polygon \(T\Omega\) has Green function \(g\circ T^{-1}\), reflections \(T\sigma_kT^{-1}\), sets \(TS_{i,j}\), and two-sided gradients transformed by the orthogonal linear part of \(T\), which preserves inner products. The condition is also symmetric in \((i,j)\). We use this only in the following normalization, where the gradients at the points treated are two-sided.
+\end{remark}
+
+\emph{Normalization.} Let \(\ell_i\not\parallel\ell_j\). After a translation, a rotation and, if needed, complex conjugation, we may assume (Lemma~\ref{lem:G}(b)):
+\begin{equation}\label{eq:N0}
+\begin{gathered}
+p=0,\qquad W:=W_{i,j}=\{\rho e^{i\alpha}\mid\rho\ge0,\ 0\le\alpha\le\delta\},\\
+\ell_i=\R,\quad L_i\subset[0,\infty),\qquad \ell_j=\R e^{i\delta},\quad L_j\subset[0,\infty)e^{i\delta}.
+\end{gathered}
+\end{equation}
+Then \(\sigma_i(z)=\bar z\) and \(\sigma_j(z)=e^{2i\delta}\bar z\). For \(z=re^{i\varphi}\): \(\sigma_iz=re^{i(2\pi-\varphi)}\) and \(\sigma_jz=re^{i(2\delta-\varphi)}\). For \(r>0\) write \(G_r(\theta)=g(re^{i\theta})\), a \(2\pi\)-periodic function.
+
+\begin{lemma}[Rotational criterion]\label{lem:R}
+In the normalization \eqref{eq:N0}, let \(z=re^{i\varphi}\in W\setminus(L_i\cup L_j)\) with \(r>0\) and \(\varphi\in[0,\delta]\). Put \(\theta_u=2\pi-\varphi\) and \(\theta_w=2\delta-\varphi\). Then \(G_r\) is \(C^2\) near \(\theta_u\) and near \(\theta_w\), and
+\[
+\ip{\nabla g_i(z)}{iz}=G_r'(\theta_u),\qquad \ip{\nabla g_j(z)}{iz}=G_r'(\theta_w).
+\]
+Hence, if \(G_r'(\theta_w)>0>G_r'(\theta_u)\), then \(\nabla g_i(z)\) is not a positive multiple of \(\nabla g_j(z)\).
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:G}(c), \(u=\sigma_iz\) and \(w=\sigma_jz\) are not in \(\Omega\). So \(G_r\) is smooth near \(\theta_u\) and \(\theta_w\), and \(g_i,g_j\) are differentiable at \(z\) (Lemma~\ref{lem:G}(e)). For \(\varphi'\) near \(\varphi\) put \(z(\varphi')=re^{i\varphi'}\), so \(\frac{\dd}{\dd\varphi'}z(\varphi')=iz(\varphi')\). Then \(g_i(z(\varphi'))=-g(re^{-i\varphi'})=-G_r(2\pi-\varphi')\). By the chain rule, at \(\varphi'=\varphi\) the left side has derivative \(\ip{\nabla g_i(z)}{iz}\) and the right side has derivative \(G_r'(2\pi-\varphi)\). Likewise \(g_j(z(\varphi'))=-G_r(2\delta-\varphi')\) has derivative \(G_r'(2\delta-\varphi)\). If \(\nabla g_i(z)=c\nabla g_j(z)\) with \(c>0\), then \(G_r'(\theta_u)=cG_r'(\theta_w)\), so the two numbers have the same sign or are both \(0\).
+\end{proof}
+
+Note that \(\theta_w\in[\delta,2\delta]\), \(\theta_u\in[2\pi-\delta,2\pi]\) and \(\theta_u-\theta_w=2\pi-2\delta>0\). So \(\delta\le\theta_w<\theta_u\le2\pi\): both angles lie on the arc of the circle \(\abs{w}=r\) outside the open wedge.
+
+\section{Unimodality on circles about the apex}\label{sec:U}
+
+This is the main lemma. It concerns an arbitrary finite positive Borel measure with compact support in a wedge.
+
+\begin{lemma}\label{lem:U}
+Let \(0<\delta<\pi\), \(W=\{\rho e^{i\alpha}\mid\rho\ge0,\ 0\le\alpha\le\delta\}\), \(\rho_0=[0,\infty)\) and \(\rho_\delta=[0,\infty)e^{i\delta}\). Let \(\nu\) be a finite positive Borel measure with compact support \(F\subset W\) such that
+\begin{equation}\label{eq:N}
+\nu(\C\setminus\rho_0)>0\quad\text{and}\quad\nu(\C\setminus\rho_\delta)>0, \tag{N}
+\end{equation}
+that is, \(\nu\) is carried by neither closed boundary ray. Since \(0\) lies on both rays, \eqref{eq:N} also implies \(\nu(F\setminus\{0\})>0\). Let \(U=p_\nu\), fix \(r>0\), and put \(G(\theta)=U(re^{i\theta})\). For \(x\in W\setminus\{0\}\) write \(x=\abs{x}e^{i\theta_x}\) with \(\theta_x\in[0,\delta]\), and \(\sigma_x=\log(r/\abs{x})\). Let
+\[
+k(\sigma,\tau)=\frac{\sin\tau}{\cosh\sigma-\cos\tau}.
+\]
+Then:
+\begin{enumerate}[(a)]
+\item \((\delta,2\pi)\subset\Theta_r\), and for every \(\theta\in\Theta_r\),
+\begin{equation}\label{eq:K1G}
+G'(\theta)=\frac12\int_{F\setminus\{0\}}k\bigl(\sigma_x,\theta-\theta_x\bigr)\,\dd\nu(x),\qquad G''(\theta)=\frac12\int_{F\setminus\{0\}}\partial_\tau k\bigl(\sigma_x,\theta-\theta_x\bigr)\,\dd\nu(x).
+\end{equation}
+\item \(G'>0\) on \((\delta,\pi]\) and \(G'<0\) on \([\pi+\delta,2\pi)\).
+\item \(G'\) has exactly one zero \(\theta^\ast\) in \((\pi,\pi+\delta)\), and \(G''(\theta^\ast)<0\). Hence \(G'>0\) on \((\delta,\theta^\ast)\) and \(G'<0\) on \((\theta^\ast,2\pi)\).
+\item \(G\) is strictly increasing on \((\delta,\theta^\ast]\) and strictly decreasing on \([\theta^\ast,2\pi)\). If \(re^{i\delta}\notin F\), then \(G'(\delta)>0\) and \(G\) is strictly increasing on \([\delta,\theta^\ast]\). If \(r\notin F\), then \(G'(2\pi)<0\) and \(G\) is strictly decreasing on \([\theta^\ast,2\pi]\).
+\item Let \(\delta\le\theta_1<\theta_2\le2\pi\) with \(G(\theta_1)=G(\theta_2)\), where \(re^{i\theta_1}\notin F\) if \(\theta_1=\delta\), and \(r\notin F\) if \(\theta_2=2\pi\). Then \(\theta_1<\theta^\ast<\theta_2\), \(G'(\theta_1)>0\) and \(G'(\theta_2)<0\).
+\end{enumerate}
+\end{lemma}
+
+The proof has four steps. Step (a) computes the derivative through an explicit kernel. Step (b) reads off the signs near the two ends of the arc. Step (c) shows that in the middle every zero of \(G'\) is a strict down-crossing, so there is exactly one. Steps (d) and (e) deduce monotonicity and the position of two points with equal values.
+
+\subsection{Proof of (a): the kernel}
+A point \(re^{i\theta}\) with \(\delta<\theta<2\pi\) has argument outside \([0,\delta]\) modulo \(2\pi\) and is not \(0\), so it is not in \(W\supset F\). Hence \((\delta,2\pi)\subset\Theta_r\).
+
+For \(x\ne0\), the law of cosines gives \(\log\abs{re^{i\theta}-x}=\frac12\log\bigl(r^2+\abs{x}^2-2r\abs{x}\cos(\theta-\theta_x)\bigr)\). Differentiate, put \(\tau=\theta-\theta_x\), and divide numerator and denominator by \(2r\abs{x}\), using \(\cosh\sigma_x=\frac12(r/\abs{x}+\abs{x}/r)\):
+\begin{equation}\label{eq:K1}
+\partial_\theta\log\abs{re^{i\theta}-x}=\frac{r\abs{x}\sin\tau}{r^2+\abs{x}^2-2r\abs{x}\cos\tau}=\frac12\,\frac{\sin\tau}{\cosh\sigma_x-\cos\tau}=\frac12\,k(\sigma_x,\tau).
+\end{equation}
+The denominator equals \(\abs{re^{i\theta}-x}^2/(2r\abs{x})>0\) for \(re^{i\theta}\ne x\). For \(x=0\), \(\log\abs{re^{i\theta}}=\log r\) does not depend on \(\theta\), so an atom at the apex contributes nothing to \(G'\) or \(G''\). The formula for \(G''\) follows by differentiating \eqref{eq:K1} once more in \(\theta\). Lemma~\ref{lem:D}(b) moves both derivatives under the integral.
+
+\begin{remark}\label{rem:kernel}
+The kernel \(k\) is \(2\pi\) times the Poisson kernel of the upper half-plane, \(\frac1\pi\im w/\abs{w-1}^2\), at \(w=e^{-\sigma+i\tau}\) with boundary point \(1\). This is a classical computation.
+\end{remark}
+
+\subsection{Proof of (b): signs on the side arcs}
+Let \(\theta\in(\delta,\pi]\) and \(x\in F\setminus\{0\}\). Then \(\tau=\theta-\theta_x\in[\theta-\delta,\theta]\subset(0,\pi]\). Since \(\tau\in(0,2\pi)\), \(\cos\tau<1\le\cosh\sigma_x\), so the denominator of \(k\) is positive. Also \(\sin\tau\ge0\), with equality if and only if \(\tau=\pi\), that is, \(\theta=\pi\) and \(\theta_x=0\), that is, \(x\in\rho_0\). So the integrand in \eqref{eq:K1G} is \(\ge0\) on \(F\setminus\{0\}\) and \(>0\) on \(F\setminus\rho_0\). The latter set has positive \(\nu\)-measure by \eqref{eq:N}. Hence \(G'(\theta)>0\).
+
+Let \(\theta\in[\pi+\delta,2\pi)\). Then \(\tau\in[\theta-\delta,\theta]\subset[\pi,2\pi)\), so \(\sin\tau\le0\), with equality if and only if \(\theta=\pi+\delta\) and \(\theta_x=\delta\), that is, \(x\in\rho_\delta\). By \eqref{eq:N}, \(G'(\theta)<0\).
+
+\begin{remark}\label{rem:polarization}
+In non-strict form, the signs on the two side arcs are an instance of the reflection (polarization, or two-point) inequality for potentials; see \cite{brock-solynin00,baernstein19}, the earlier work \cite{wolontis52,baernstein-taylor76}, and \cite{dubinin14}. Huang's proof of his Lemma~2.4 uses the same half-plane comparison \cite{huang26}. The strict form above follows from the sign of the kernel and \eqref{eq:N}.
+\end{remark}
+
+\subsection{Proof of (c): every zero in the middle is a strict down-crossing}
+Fix \(\theta\in(\pi,\pi+\delta)\) and put \(I_\theta=[\theta-\delta,\theta]\). Since \(\theta-\delta>\pi-\delta>0\) and \(\theta<\pi+\delta<2\pi\), we have \(I_\theta\subset(0,2\pi)\), and therefore
+\[
+Q:=\cosh\sigma-\cos\tau>0\qquad\text{for all }\sigma\in\R,\ \tau\in I_\theta .
+\]
+
+\emph{An identity.} Since \(\partial_\tau Q=\sin\tau\),
+\[
+\partial_\tau k=\frac{\cos\tau\,Q-\sin^2\tau}{Q^{2}}=\frac{\cosh\sigma\cos\tau-\cos^2\tau-\sin^2\tau}{Q^{2}}=\frac{\cosh\sigma\cos\tau-1}{Q^{2}} .
+\]
+Hence, for every real \(\lambda\),
+\begin{equation}\label{eq:K2}
+Q^{2}\bigl(\partial_\tau k+\lambda k\bigr)=\cosh\sigma\,(\cos\tau+\lambda\sin\tau)-1-\lambda\sin\tau\cos\tau .
+\end{equation}
+Expanding the right side shows the polynomial identity
+\begin{equation}\label{eq:K2b}
+(\cos\tau+\lambda\sin\tau)-1-\lambda\sin\tau\cos\tau=(1-\cos\tau)(\lambda\sin\tau-1).
+\end{equation}
+
+\emph{A choice of multiplier.} Define
+\[
+\lambda(\theta)=\begin{cases}-\cot(\theta-\delta), & \theta<\delta+\pi/2,\\ 0, & \delta+\pi/2\le\theta\le3\pi/2,\\ -\cot\theta, & \theta>3\pi/2.\end{cases}
+\]
+
+\begin{lemma}\label{lem:K3}
+For \(\theta\in(\pi,\pi+\delta)\), \(\lambda=\lambda(\theta)\) and all \(\tau\in I_\theta\): \textup{(i)} \(\cos\tau+\lambda\sin\tau\le0\), and \textup{(ii)} \(\lambda\sin\tau<1\).
+\end{lemma}
+
+\begin{proof}
+The three cases are disjoint and exhaust \((\pi,\pi+\delta)\): \(\theta<\delta+\pi/2\) and \(\theta>3\pi/2\) cannot both hold, because \(\delta<\pi\).
+
+\emph{Case 1: \(\delta+\pi/2\le\theta\le3\pi/2\), \(\lambda=0\).} Here \(I_\theta\subset[\pi/2,3\pi/2]\), so \(\cos\tau\le0\), which is (i). Statement (ii) reads \(0<1\). When \(\delta\le\pi/2\), every \(\theta\in(\pi,\pi+\delta)\) is in this case.
+
+\emph{Case 2: \(\theta>3\pi/2\).} This case forces \(\delta>\pi/2\), since \(\theta<\pi+\delta\). Put \(\gamma=2\pi-\theta\in(\pi-\delta,\pi/2)\). Then \(\lambda=-\cot\theta=\cot\gamma>0\). For (i):
+\[
+\cos\tau+\lambda\sin\tau=\frac{\sin\gamma\cos\tau+\cos\gamma\sin\tau}{\sin\gamma}=\frac{\sin(\tau+\gamma)}{\sin\gamma}.
+\]
+For \(\tau\in I_\theta\), \(\tau+\gamma\in[2\pi-\delta,2\pi]\subset(\pi,2\pi]\), where \(\sin\le0\); and \(\sin\gamma>0\). For (ii): where \(\sin\tau\le0\), \(\lambda\sin\tau\le0<1\). Where \(\sin\tau>0\), we have \(\tau\in(0,\pi)\) and \(\tau\ge\theta-\delta>3\pi/2-\delta>\pi/2\). Sine is decreasing on \((\pi/2,\pi)\), so \(\sin\tau\le\sin(\theta-\delta)=\sin\varepsilon\) with \(\varepsilon:=\pi-(\theta-\delta)=\gamma+\delta-\pi\). Since \(\gamma>\pi-\delta\), \(\varepsilon>0\); since \(\delta<\pi\), \(\varepsilon<\gamma\). So \(0<\varepsilon<\gamma<\pi/2\), \(\sin\varepsilon<\sin\gamma\), and
+\[
+\lambda\sin\tau\le\cot\gamma\,\sin\varepsilon<\cot\gamma\,\sin\gamma=\cos\gamma<1 .
+\]
+
+\emph{Case 3: \(\theta<\delta+\pi/2\).} This case forces \(\delta>\pi/2\), since \(\theta>\pi\). Put \(\gamma'=\theta-\delta\in(\pi-\delta,\pi/2)\). Then \(\lambda=-\cot\gamma'<0\). For (i):
+\[
+\cos\tau+\lambda\sin\tau=\frac{\sin\gamma'\cos\tau-\cos\gamma'\sin\tau}{\sin\gamma'}=-\frac{\sin(\tau-\gamma')}{\sin\gamma'}.
+\]
+For \(\tau\in I_\theta=[\gamma',\gamma'+\delta]\), \(\tau-\gamma'\in[0,\delta]\subset[0,\pi)\), so \(\sin(\tau-\gamma')\ge0\). For (ii): where \(\sin\tau\ge0\), \(\lambda\sin\tau\le0<1\). Where \(\sin\tau<0\), \(\tau\in(\pi,\theta]\). Since \(\theta<\delta+\pi/2<3\pi/2\), we get \(\tau\in(\pi,3\pi/2)\), where \(\abs{\sin\tau}=\sin(\tau-\pi)\) is increasing. So \(\abs{\sin\tau}\le\sin(\theta-\pi)=\sin\varepsilon'\) with \(\varepsilon':=\theta-\pi=\gamma'+\delta-\pi\in(0,\gamma')\). Then
+\[
+\lambda\sin\tau=\cot\gamma'\,\abs{\sin\tau}\le\cot\gamma'\,\sin\varepsilon'<\cot\gamma'\,\sin\gamma'=\cos\gamma'<1 . \qedhere
+\]
+\end{proof}
+
+\emph{The kernel inequality.} Let \(\theta\in(\pi,\pi+\delta)\), \(\lambda=\lambda(\theta)\), \(\sigma\in\R\) and \(\tau\in I_\theta\). By Lemma~\ref{lem:K3}(i) and \(\cosh\sigma\ge1\), \(\cosh\sigma(\cos\tau+\lambda\sin\tau)\le\cos\tau+\lambda\sin\tau\). So \eqref{eq:K2} and \eqref{eq:K2b} give
+\[
+Q^{2}\bigl(\partial_\tau k+\lambda k\bigr)\le(1-\cos\tau)(\lambda\sin\tau-1)<0 ,
+\]
+where the last inequality holds by Lemma~\ref{lem:K3}(ii) and \(1-\cos\tau>0\) on \((0,2\pi)\). So \(\partial_\tau k+\lambda k<0\) at every \((\sigma,\tau)\in\R\times I_\theta\).
+
+\begin{remark}\label{rem:multiplier}
+The device of a common multiplier, which makes a positive mixture of single-crossing functions single-crossing, is standard; see for example \cite{quah-strulovici12}.
+\end{remark}
+
+\emph{Consequence for \(G\).} For \(x\in F\setminus\{0\}\), \(\theta-\theta_x\in I_\theta\). By \eqref{eq:K1G},
+\[
+G''(\theta)+\lambda(\theta)G'(\theta)=\frac12\int_{F\setminus\{0\}}\bigl(\partial_\tau k+\lambda k\bigr)\bigl(\sigma_x,\theta-\theta_x\bigr)\,\dd\nu(x)<0,
+\]
+since the integrand is strictly negative on \(F\setminus\{0\}\) and \(\nu(F\setminus\{0\})>0\). So at any zero \(\theta_0\in(\pi,\pi+\delta)\) of \(G'\), \(G''(\theta_0)<0\).
+
+\emph{Counting.} Let \(Z\) be the set of zeros of \(G'\) in \([\pi,\pi+\delta]\). By (b), \(G'(\pi)>0>G'(\pi+\delta)\), so \(Z\subset(\pi,\pi+\delta)\), and \(Z\ne\emptyset\) by the intermediate value theorem. The set \(Z\) is closed, as \(G'\) is continuous. Each \(\theta_0\in Z\) is isolated: \(G'(\theta)=(\theta-\theta_0)\bigl(G''(\theta_0)+o(1)\bigr)\) as \(\theta\to\theta_0\), so \(G'<0\) just to the right of \(\theta_0\) and \(G'>0\) just to the left. So \(Z\) is a compact set of isolated points, hence finite. If \(Z\) had two points, take consecutive ones \(\theta_1<\theta_2\). Then \(G'<0\) just to the right of \(\theta_1\) and \(G'>0\) just to the left of \(\theta_2\), so \(G'\) has a zero strictly between them, a contradiction. So \(Z=\{\theta^\ast\}\).
+
+Finally, \(G'>0\) on \((\delta,\pi]\) by (b), and on \((\pi,\theta^\ast)\), because \(G'\) has no zero there and \(G'(\pi)>0\). Likewise \(G'<0\) on \((\theta^\ast,\pi+\delta)\) and on \([\pi+\delta,2\pi)\).
+
+\subsection{Proof of (d) and (e)}
+(d) The statements on the open-ended intervals follow from (c) by the mean value theorem. If \(re^{i\delta}\notin F\), then \(\delta\in\Theta_r\) and \(G\) is \(C^2\) near \(\delta\). For \(x\in F\setminus\{0\}\), \(\tau=\delta-\theta_x\in[0,\delta]\subset[0,\pi)\), so \(\sin\tau\ge0\), with equality if and only if \(\theta_x=\delta\). The denominator \(\cosh\sigma_x-\cos\tau\) vanishes only if \(\sigma_x=0\) and \(\tau=0\), that is, only if \(x=re^{i\delta}\), which is not in \(F\). So the integrand is \(\ge0\), and \(>0\) on \(F\setminus\rho_\delta\), and \eqref{eq:N} gives \(G'(\delta)>0\). Then \(G'>0\) on \([\delta,\theta^\ast)\), and \(G\) is strictly increasing on \([\delta,\theta^\ast]\). If \(r\notin F\), then for \(x\in F\setminus\{0\}\), \(\tau=2\pi-\theta_x\in[2\pi-\delta,2\pi]\), so \(\sin\tau\le0\), with equality if and only if \(\theta_x=0\). The denominator vanishes only at \(x=r\). By \eqref{eq:N}, \(G'(2\pi)<0\).
+
+(e) Suppose \(\theta_2\le\theta^\ast\). Then \(\theta_1<\theta_2\) both lie in the interval on which (d) gives strict increase; this includes \(\theta_1=\delta\), by the hypothesis \(re^{i\delta}\notin F\). So \(G(\theta_1)<G(\theta_2)\), a contradiction. Symmetrically, \(\theta_1\ge\theta^\ast\) is impossible. Hence \(\theta_1<\theta^\ast<\theta_2\). Now \(G'(\theta_1)>0\): by (c) if \(\theta_1\in(\delta,\theta^\ast)\), and by (d) if \(\theta_1=\delta\). Likewise \(G'(\theta_2)<0\). This proves Lemma~\ref{lem:U}. \qed
+
+\begin{remark}\label{rem:U}
+Lemma~\ref{lem:U} uses only the positivity of \(\nu\), \(F\subset W\) with \(\delta<\pi\), and \eqref{eq:N}. It does not use convexity of level curves, the polygon, or the number of edges. Hypothesis \eqref{eq:N} cannot be dropped from (b) and (c) as stated: for \(\nu\) carried by \(\rho_0\), \(G'(\pi)=0\), so the zero sits at the end \(\pi\) of the interval, not inside it.
+\end{remark}
+
+\section{Proof of the main theorem}\label{sec:proofmain}
+
+\begin{theorem}[Pairs whose edge lines meet]\label{thm:A}
+Let \(\Omega\) be a convex polygon, and \(i\ne j\) with \(\ell_i\not\parallel\ell_j\). Let \(p\) be the apex and \(\delta\in(0,\pi)\) the opening. For every \(z\in S_{i,j}\setminus(L_i\cup L_j)\), \(\nabla g_i(z)\) is not a positive multiple of \(\nabla g_j(z)\). More precisely, in the normalization \eqref{eq:N0}:
+\begin{enumerate}[(i)]
+\item if \(z\ne p\), then \(\ip{\nabla g_i(z)}{iz}<0<\ip{\nabla g_j(z)}{iz}\);
+\item if \(z=p\), which happens only for non-adjacent pairs, then \(\nabla g_j(p)=e^{2i\delta}\nabla g_i(p)\), a rotation by an angle in \((0,2\pi)\).
+\end{enumerate}
+\end{theorem}
+
+By Lemma~\ref{lem:Gf}, \(S_{i,j}\setminus(L_i\cup L_j)\) is all of \(S_{i,j}\) except, for an adjacent pair, the common vertex. The proof applies Lemma~\ref{lem:U} to the measure \(\omega\) of Lemma~\ref{lem:Pprime} and then Lemma~\ref{lem:R}.
+
+\begin{proof}
+Work in \eqref{eq:N0} and apply Lemma~\ref{lem:U} to \(\nu=\omega\). Its hypotheses hold: \(\omega\) is finite; \(F=\supp\omega\subset\Omega\subset W\) by Lemmas~\ref{lem:S} and~\ref{lem:G}(b); and \eqref{eq:N} holds because \(\rho_0\subset\ell_i\), \(\rho_\delta\subset\ell_j\) and \(\omega(\C\setminus\ell)>0\) for every line \(\ell\) (Lemma~\ref{lem:S}). By \eqref{eq:Pprime}, \(G(\theta):=p_\omega(re^{i\theta})=G_r(\theta)+\log\abs{a}\) wherever \(re^{i\theta}\notin\Omega\). So \(G\) and \(G_r\) have the same derivatives there, and the same equalities of values.
+
+(i) Let \(z=re^{i\varphi}\) with \(r>0\) and \(\varphi\in[0,\delta]\), and put \(u=\sigma_iz\), \(w=\sigma_jz\). By Lemma~\ref{lem:G}(c), \(u,w\notin\Omega\), hence \(u,w\notin F\). By Section~\ref{sec:rot}, \(\delta\le\theta_w<\theta_u\le2\pi\). Since \(z\in S_{i,j}\), \(g(u)=g(w)\), that is, \(G(\theta_w)=G(\theta_u)\). The end-point hypotheses of Lemma~\ref{lem:U}(e) hold: if \(\theta_w=\delta\), then \(re^{i\theta_w}=w\notin F\); if \(\theta_u=2\pi\), then \(r=u\notin F\). (These are the cases \(z\in\ell_j\setminus L_j\), where \(w=z\), and \(z\in\ell_i\setminus L_i\), where \(u=z\).) Lemma~\ref{lem:U}(e) gives \(G'(\theta_w)>0>G'(\theta_u)\), that is, \(G_r'(\theta_w)>0>G_r'(\theta_u)\). Lemma~\ref{lem:R} now gives \(\ip{\nabla g_j(z)}{iz}>0>\ip{\nabla g_i(z)}{iz}\), and the gradients are not positively parallel.
+
+(ii) If \(z=p=0\), then \(p\notin L_i\cup L_j\), so the pair is non-adjacent and \(p\notin\Omega\) (Lemma~\ref{lem:G}(d)). Let \(w_0=\nabla g(p)\ne0\) (Lemma~\ref{lem:C}(a)). By Lemma~\ref{lem:G}(e), \(\nabla g_i(p)=-S_iw_0=-\overline{w_0}\) and \(\nabla g_j(p)=-S_jw_0=-e^{2i\delta}\overline{w_0}=e^{2i\delta}\nabla g_i(p)\). If \(\nabla g_i(p)=c\nabla g_j(p)\) with \(c>0\), then \(ce^{2i\delta}=1\), because \(\nabla g_i(p)\ne0\). This forces \(c=1\) and \(e^{2i\delta}=1\), which is impossible for \(\delta\in(0,\pi)\). (The two gradients are opposite exactly when \(\delta=\pi/2\).)
+\end{proof}
+
+\begin{proposition}[Openings at most \(\pi/2\), including parallel pairs]\label{prop:E}
+Let \(i\ne j\) with \(\delta_{i,j}\le\pi/2\), where \(\delta_{i,j}=0\) means \(\ell_i\parallel\ell_j\). Then for every \(z\in W_{i,j}\setminus(L_i\cup L_j)\), not only \(z\in S_{i,j}\), there is a unit vector \(n\) with
+\[
+\ip{\nabla g_i(z)}{n}<0<\ip{\nabla g_j(z)}{n} .
+\]
+In particular \(\nabla g_i(z)\) is not a positive multiple of \(\nabla g_j(z)\).
+\end{proposition}
+
+The proof finds a line through \(z\) that separates the two reflected copies of the wedge, and then reads the sign of each gradient from the formula \eqref{eq:gradgi}.
+
+\begin{proof}
+We first choose a line \(\Lambda\ni z\) with unit normal \(n\) such that, for the closed half-planes \(H^\mp=\{y\mid\pm\ip{y-z}{n}\le0\}\),
+\begin{equation}\label{eq:sep}
+\sigma_iW_{i,j}\subset H^-,\qquad \sigma_jW_{i,j}\subset H^+ .
+\end{equation}
+
+\emph{Wedge case \(0<\delta\le\pi/2\).} In \eqref{eq:N0} write \(z=re^{i\varphi}\) with \(\varphi\in[0,\delta]\); if \(z=0\), take \(\varphi=0\). Let \(\Lambda=\R e^{i\varphi}\), which contains \(z\), and \(n=ie^{i\varphi}\). For \(y=\rho e^{i\beta}\), \(\ip{y-z}{n}=\ip{y}{n}=\rho\sin(\beta-\varphi)\), because \(\ip{z}{n}=0\). Now \(\sigma_iW=\{\rho e^{i\beta}\mid\beta\in[-\delta,0]\}\), where \(\beta-\varphi\in[-2\delta,0]\subset[-\pi,0]\), so \(\sin(\beta-\varphi)\le0\). And \(\sigma_jW=\{\rho e^{i\beta}\mid\beta\in[\delta,2\delta]\}\), where \(\beta-\varphi\in[0,2\delta]\subset[0,\pi]\), so \(\sin(\beta-\varphi)\ge0\). This is \eqref{eq:sep}. The hypothesis \(\delta\le\pi/2\) is used exactly in \(2\delta\le\pi\).
+
+\emph{Strip case \(\delta=0\).} Choose coordinates with \(\ell_i=\R\), \(\ell_j=\R+ih\) (\(h>0\)), so \(W=\{0\le\im y\le h\}\), \(\sigma_i(y)=\bar y\) and \(\sigma_j(y)=\bar y+2ih\). Take \(\Lambda=z+\R\) and \(n=i\). For \(y\in\sigma_iW\), \(\im y\le0\le\im z\); for \(y\in\sigma_jW\), \(\im y\ge h\ge\im z\). This is \eqref{eq:sep}.
+
+\emph{Conclusion.} By \eqref{eq:gradgi},
+\[
+\ip{\nabla g_i(z)}{n}=\int\frac{\ip{\sigma_ix-z}{n}}{\abs{\sigma_ix-z}^{2}}\,\dd\omega(x).
+\]
+For \(x\in\supp\omega\subset\Omega\subset W\), \(\sigma_ix\in\sigma_iW\subset H^-\), so the integrand is \(\le0\). It vanishes only if \(\sigma_ix\in\Lambda\), that is, \(x\in\sigma_i\Lambda\), a line; and \(\omega(\C\setminus\sigma_i\Lambda)>0\) by Lemma~\ref{lem:S}. The integrand is bounded, since \(\abs{\sigma_ix-z}\ge\dist(z,\sigma_i\Omega)>0\) by Lemma~\ref{lem:G}(c). Hence \(\ip{\nabla g_i(z)}{n}<0\). In the same way \(\ip{\nabla g_j(z)}{n}>0\).
+\end{proof}
+
+Only the strip case is needed for the main theorem, since Theorem~\ref{thm:A} already covers \(0<\delta\le\pi/2\). The wedge case gives a second, elementary proof for those pairs, valid on all of \(W_{i,j}\setminus(L_i\cup L_j)\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let \(i\ne j\), and let \(z\in S_{i,j}\) be a point at which both gradients exist. Then \(z\notin L_i\cup L_j\). Indeed, by Lemma~\ref{lem:Gf} the only point of \(S_{i,j}\) in \(L_i\cup L_j\) is the common vertex of an adjacent pair, and there neither gradient exists (Lemma~\ref{lem:V}(a)). By Lemma~\ref{lem:G}(a), \(\ell_i\ne\ell_j\), so either the lines meet (\(\delta\in(0,\pi)\)) or they are parallel (\(\delta=0\)). In the first case Theorem~\ref{thm:A} shows that \(\nabla g_i(z)\) is not a positive multiple of \(\nabla g_j(z)\). In the second case Proposition~\ref{prop:E} shows the same. Both gradients are non-zero (Lemma~\ref{lem:C}(b)). If they are parallel, then \(\nabla g_i(z)=c\nabla g_j(z)\) with \(c\in\R\setminus\{0\}\), so \(c<0\), and \(\ip{\nabla g_i(z)}{\nabla g_j(z)}=c\abs{\nabla g_j(z)}^2<0\). This is Definition~1.3 for the pair \((i,j)\) under the standard reading. Since the pair was arbitrary, \(\Omega\) satisfies the strict descent condition. Proposition~\ref{prop:Gstd} below identifies the function \(g\) with Huang's \(g\) under the standard reading, and Proposition~\ref{prop:omega}(a) identifies the wedges.
+\end{proof}
+
+\section{Other readings of the printed statement}\label{sec:readings}
+
+The printed Definition~1.3 and Conjecture~1.5 leave several terms open. This section states the literal outcome under each reading we consider. We do not choose between readings by the author's intent. The proofs are short consequences of the lemmas above; the supplementary proof document gives each in full (Section~\ref{sec:compver}).
+
+\subsection{Terms without a referent}\label{subsec:eval}
+Under some readings a term of the condition has no referent, for some point or for every polygon. We record three ways to evaluate the condition then.
+\begin{itemize}
+\item \emph{Vacuous:} a clause containing a term without a referent is satisfied by no point, so nothing is tested there.
+\item \emph{No literal truth value:} the condition is not well formed, and the statement is neither proved nor refuted.
+\item \emph{False:} the condition is evaluated as failing.
+\end{itemize}
+
+\subsection{Scope of the outcomes}\label{subsec:scope}
+Unless an outcome says otherwise, every outcome in this section is stated under three restrictions.
+\begin{enumerate}[(S-i)]
+\item Huang's \(g\) is determined, by the readings chosen, as \(cg\) with a constant \(c>0\) or as \(g+b\) with a constant \(b\), where \(g\) is the function of Lemma~\ref{lem:green}. We call such a choice a \emph{scope reading}. Readings that determine Huang's \(g\) as the zero function, or leave it without a unique referent, are treated separately in Section~\ref{subsec:whichg}.
+\item Huang's \(W_{i,j}\) has a referent (Proposition~\ref{prop:omega}(a), (c)).
+\item The dot of Definition~1.3 is the Euclidean inner product.
+\end{enumerate}
+The single exception is Proposition~\ref{prop:omega}(b): when \(W_{i,j}\) has no referent, its outcome holds for every reading of the other terms.
+
+\subsection{Is Huang's \texorpdfstring{\(\Omega\)}{Omega} open, closed, or a curve?}\label{subsec:omega}
+Elsewhere in the source \(\Omega\) is a domain, but the paragraph defining the condition says only ``a convex polygon''. We decide three readings: Huang's \(\Omega\) is the open polygon, the closed polygon, or the closed polygonal curve.
+
+\begin{proposition}\label{prop:omega}
+\begin{enumerate}[(a)]
+\item \emph{Open polygon.} If Huang's \(\Omega\) is \(\Int\Omega\), his phrase defining \(W_{i,j}\) gives the wedge \(W_{i,j}=H_i\cap H_j\) of Definition~\ref{def:objects}. All objects of Definition~1.3 are those of Section~\ref{sec:setting}, and Theorem~\ref{thm:main} applies.
+\item \emph{Closed polygon or curve, phrase read literally.} If Huang's \(\Omega\) is the compact polygon or its boundary curve, no component of \(\C\setminus(\ell_i\cup\ell_j)\) contains \(\Omega\), so \(W_{i,j}\) and \(S_{i,j}\) have no referent. The three evaluations give: Conjecture~1.5 is true, vacuously; Definition~1.3 and Conjecture~1.5 have no literal truth value; or Conjecture~1.5 is false. This holds for every reading of the other terms.
+\item \emph{Closed polygon or curve, phrase repaired.} If Huang's \(\Omega\) is the compact polygon and the phrase is read as ``the component \dots\ that contains \(\Int\Omega\)'', or equivalently ``the component \dots\ that meets \(\Omega\)''; or if Huang's \(\Omega\) is the boundary curve and the phrase is read as ``the component \dots\ that meets \(\Omega\)'': then \(W_{i,j}\) is the wedge of Definition~\ref{def:objects}, and Theorem~\ref{thm:main} applies (for the curve, whenever the readings of Section~\ref{subsec:whichg} determine Huang's \(g\); see the paragraph after this proof).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) \(\Int\Omega\) is connected and misses \(\ell_i\cup\ell_j\), since \(\ell_i\cap\Omega\subset\partial\Omega\) (proof of Lemma~\ref{lem:G}(a)). So it lies in exactly one component. That component is \(\Int H_i\cap\Int H_j\): this set is open, convex, disjoint from both lines, contains \(\Int\Omega\), and its boundary lies in \(\ell_i\cup\ell_j\). Its closure is \(H_i\cap H_j\).
+
+(b) The compact polygon meets \(\ell_i\) in \(L_i\ne\emptyset\), and so does its boundary curve. So neither lies in a component of \(\C\setminus(\ell_i\cup\ell_j)\). The three outcomes follow from the three evaluations of Section~\ref{subsec:eval}, whatever \(g\) is.
+
+(c) The components other than \(\Int H_i\cap\Int H_j\) lie in \(\C\setminus H_i\) or \(\C\setminus H_j\), so they miss the compact polygon. The component \(\Int H_i\cap\Int H_j\) contains \(\Int\Omega\). It also meets the curve: the polygon has at least three corners, so its sides lie on at least three distinct lines, and a side not on \(\ell_i\cup\ell_j\) meets \(\ell_i\cup\ell_j\) in at most two points, so it has points in \(H_i\cap H_j\) off both lines. (For the curve, the variant with \(\Int\Omega\) does not single out a component, since the curve has empty interior.)
+\end{proof}
+
+Under the reading ``boundary curve'', which function Huang's \(g\) is depends on further readings of his text (Section~\ref{subsec:whichg}). Whenever they determine it, it equals \(g\) off \(\Int\Omega\), and its values on \(\Int\Omega\) never enter Definition~1.3 (Lemma~\ref{lem:G}(c)).
+
+\subsection{Vertices, and ``distinct''}\label{subsec:vertices}
+Huang writes that the vertices are \(z_1,\dots,z_n\) and the edges \(L_1,\dots,L_n\), with \(L_i\cap L_{i+1}=\{z_i\}\). Two readings of ``vertices'':
+\begin{itemize}
+\item \emph{V1:} the vertices are the corners of \(\Omega\), as in Definition~\ref{def:polygon};
+\item \emph{V2:} the list may also contain points of \(\partial\Omega\) where the interior angle is exactly \(\pi\) (``flat vertices''); the condition \(L_i\cap L_{i+1}=\{z_i\}\) does not exclude them.
+\end{itemize}
+Under V2 one set \(\Omega\) has many admissible vertex lists; we call each one a \emph{presentation}. Two readings of ``two distinct Schwarz reflections \(g_i\) and \(g_j\)'':
+\begin{itemize}
+\item \emph{D-idx:} distinct indices, \(i\ne j\);
+\item \emph{D-fun:} distinct functions, \(g_i\not\equiv g_j\).
+\end{itemize}
+Under V2 with D-idx, Definition~1.3 is a condition on a presentation. For Conjecture~1.5 we then decide two variants: \emph{``every presentation''} (a polygon satisfies the condition if every presentation does) and \emph{``some presentation''} (if some presentation does).
+
+\begin{proposition}\label{prop:vertices}
+Assume that points without a gradient are not tested, as in Definition~\ref{def:standard}(iii).
+\begin{enumerate}[(a)]
+\item Under V1, D-idx and D-fun test the same pairs, and Conjecture~1.5 holds with either.
+\item Under V2 with D-fun, Conjecture~1.5 holds.
+\item Under V2 with D-idx, a presentation of a convex polygon satisfies Definition~1.3 if and only if it lists no point of angle \(\pi\) as a vertex. Hence Conjecture~1.5 is false in the variant ``every presentation'', and it holds in the variant ``some presentation''.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let \(i\ne j\) and let \(z\) be a point of the relative interior of \(L_i\). Then \(g_i(z)=-g(z)=0\). Also \(z\notin L_j\) (Lemma~\ref{lem:G}(a)) and \(z\in\Omega\subset W_{i,j}\), so \(\sigma_jz\notin\Omega\) (Lemma~\ref{lem:G}(c)) and \(g_j(z)=-g(\sigma_jz)<0\). Hence \(g_i\not\equiv g_j\). Theorem~\ref{thm:main} proves the condition for every pair \(i\ne j\).
+
+(b) Two listed edges on one line have the same reflection, so \(g_i\equiv g_j\) and that pair is not tested. The reflections, the functions \(g_k\), the wedges and the sets \(S_{i,j}\) depend only on the edge lines and on the set \(\Omega\). So every tested pair has exactly the objects of the pair of edges of the V1 presentation that lie on the same two lines, and Theorem~\ref{thm:main} applies.
+
+(c) Let \(L_i\ne L_j\) lie on one line \(\ell\). Then \(\sigma_i=\sigma_j\), \(g_i\equiv g_j\), \(W_{i,j}\) is the closed half-plane \(H\) bounded by \(\ell\) that contains \(\Omega\), and \(S_{i,j}=H\). At every \(z\in\Int H\), \(\sigma_iz\) lies in the opposite open half-plane, outside \(\Omega\). So both gradients exist, are equal, and are non-zero (Lemmas~\ref{lem:G}(e) and~\ref{lem:C}(a), which use only the set \(\Omega\)). So they are parallel with \(\ip{\nabla g_i(z)}{\nabla g_j(z)}=\abs{\nabla g_i(z)}^2>0\), and the condition fails at every such \(z\). Conversely, a presentation that lists no point of angle \(\pi\) lists every corner, since an edge cannot pass through a corner. So it is the V1 presentation up to a cyclic shift and a reversal, and the condition does not depend on the labelling. Theorem~\ref{thm:main} applies to it. Every convex polygon has a presentation that lists a point of angle \(\pi\) (add the midpoint of an edge), which gives the two variants.
+\end{proof}
+
+\subsection{Points without a gradient, and the meaning of \texorpdfstring{\(\nabla\)}{nabla}}\label{subsec:gradients}
+The source does not define \(\nabla g_i\) on the boundary of \(W_{i,j}\); it claims only a continuous extension of \(g_i,g_j\) to the boundary. Nor does it say whether the gradients are presupposed to exist on \(S_{i,j}\). We decide three readings at a point where a gradient does not exist, matching the three evaluations of Section~\ref{subsec:eval}:
+\begin{itemize}
+\item \emph{(Vac)}: the point is not tested (the standard reading);
+\item \emph{(E)}: a polygon satisfies Definition~1.3 only if both gradients exist at every tested point of every \(S_{i,j}\), and a failure counts as failure;
+\item \emph{(E\('\))} (a variant): Definition~1.3 is defined only for polygons at which both gradients exist at every tested point, and does not apply to other polygons.
+\end{itemize}
+We decide six meanings of \(\nabla g_i(z)\), and one variant that restricts the test:
+\begin{itemize}
+\item \rdg{a0} the two-sided gradient of \(g_i=-g\circ\sigma_i\) on \(\C\);
+\item \rdg{a1} the gradient of the restriction \(g_i|_{W_{i,j}}\) (one-sided on the wedge);
+\item \rdg{a1\('\)-t} (a variant): the condition, including any existence requirement, is imposed only at points of \(S_{i,j}\cap\Int W_{i,j}\), with the two-sided gradient there;
+\item \rdg{a1\('\)-d}: \(g_i\) is a function on \(W_{i,j}\), and \(\nabla g_i(z)\) is defined only at interior points of \(W_{i,j}\);
+\item \rdg{a2} the limit of \(\nabla g_i(y)\) as \(y\to z\) with \(y\in\Int W_{i,j}\);
+\item \rdg{a3} the pair of first partial derivatives in the standard or any orthonormal coordinates, either two-sided or one-sided on \(W_{i,j}\);
+\item \rdg{a4} the limit of \(\nabla g_i(y)\) as \(y\to z\) along a set \(A\subset W_{i,j}\setminus L_i\) with \(z\in\overline A\).
+\end{itemize}
+
+\begin{proposition}\label{prop:gradients}
+\begin{enumerate}[(a)]
+\item Under (Vac), with each of \rdg{a0}, \rdg{a1}, \rdg{a1\('\)-d}, \rdg{a2}, \rdg{a3}, \rdg{a4} and with the variant \rdg{a1\('\)-t}, the tested points form \(S_{i,j}\setminus\{p\}\) (with \(p\) the common vertex of an adjacent pair) or a subset of it, and the gradients there are the two-sided ones. So Theorem~\ref{thm:main} covers these readings.
+\item Under (E), with each of \rdg{a0}, \rdg{a1}, \rdg{a1\('\)-d}, \rdg{a2}, \rdg{a3}, \rdg{a4}, no convex polygon satisfies Definition~1.3. So Conjecture~1.5 is false under (E) with these readings.
+\item Under (E\('\)), with each of these six readings, Definition~1.3 applies to no convex polygon, and Conjecture~1.5 has no literal truth value.
+\item With the variant \rdg{a1\('\)-t}, both (E) and (E\('\)) give the (Vac) condition, and Theorem~\ref{thm:main} applies.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Lemmas~\ref{lem:Gf} and~\ref{lem:G}(e), every point \(z\in S_{i,j}\setminus\{p\}\) lies outside \(L_i\cup L_j\), and \(g_i,g_j\) are real-analytic on a neighbourhood of \(z\). So at such \(z\) each reading gives the two-sided gradient, with these exceptions at the apex \(q\) of a non-adjacent pair whose lines meet, a point of \(\partial W_{i,j}\) outside \(\Omega\). Under \rdg{a1\('\)-d} no gradient exists at \(q\); under \rdg{a1\('\)-t} it is not tested; under the one-sided form of \rdg{a3}, the partial derivative along \(e\) exists exactly when \(e\) or \(-e\) points into \(W\), so the pair exists at \(q\) (and is the two-sided gradient) in some orthonormal coordinates when \(\delta\ge\pi/2\), and does not exist in other coordinates, in which \(q\) is not tested under (Vac). At the common vertex \(p\) of an adjacent pair, neither gradient exists under any of the six readings:
+\begin{itemize}
+\item \rdg{a0}, \rdg{a1}: Lemma~\ref{lem:V}(a);
+\item \rdg{a1\('\)-d}: \(p\in\partial W_{i,j}\);
+\item \rdg{a2}: if the limit \(b\) existed, then for \(y\in\Int W\) the segment \((p,y]\) lies in \(\Int W\) and \(g_i(y)-g_i(p)-\ip{b}{y-p}=\int_0^1\ip{\nabla g_i(p+t(y-p))-b}{y-p}\,\dd t=o(\abs{y-p})\), contradicting the estimate in the proof of Lemma~\ref{lem:V}(a), whose points \(y'(t)\) lie in \(\Int W\) (Lemma~\ref{lem:V}(c) gives a second proof);
+\item \rdg{a3}, two-sided: for every unit vector \(e\), one of the rays \(p\pm se\), \(s>0\), is mapped by \(\sigma_i\) into the open exterior cone at \(p\), and along it the difference quotient tends to \(-\infty\) (Lemma~\ref{lem:V}(b)); one-sided: along \(L_i\) the quotient is \(0\), for every other direction of \(W\) it tends to \(-\infty\), and for two independent coordinate directions at least one partial derivative is undefined or infinite;
+\item \rdg{a4}: \(\abs{\nabla g_i(y)}\to\infty\) as \(y\to p\) in \(W\setminus L_i\) (Lemma~\ref{lem:V}(c)), and also along points of \(L_i\setminus\{p\}\) with the one-sided gradient.
+\end{itemize}
+This gives (a). For (b) and (c): \(n\ge3\), so some pair is adjacent, and its common vertex is a corner (under V2, take an adjacent pair whose common vertex is a corner; every presentation lists every corner). That vertex lies in \(S_{i,j}\) (Lemma~\ref{lem:Gf}) and has no gradient, as just shown. For (d): under \rdg{a1\('\)-t} the tested points lie in \(\Int W_{i,j}\setminus(L_i\cup L_j)\), where both gradients exist (Lemma~\ref{lem:G}(e)).
+\end{proof}
+
+Under (E) or (E\('\)) with the six readings, Proposition~\ref{prop:gradients}(b), (c) also applies to every presentation under V2.
+
+\subsection{``Parallel'', the dot, and zero vectors}\label{subsec:parallel}
+For a pair with \(\ell_i\ne\ell_j\) (every pair under V1, and every pair tested under D-fun), both gradients are non-zero at every point of \(S_{i,j}\) where both exist: such a point lies off \(L_i\cup L_j\) (Lemmas~\ref{lem:Gf} and~\ref{lem:V}), so Lemma~\ref{lem:C}(b) applies. Two readings of ``parallel'' are decided.
+\begin{itemize}
+\item \emph{Real multiple} (Definition~\ref{def:standard}(v)): the condition says that whenever \(\nabla g_i(z)=c\nabla g_j(z)\) with \(c\in\R\setminus\{0\}\), then \(c<0\).
+\item \emph{Same direction} (``parallel'' means \(c>0\), and \(c<0\) is ``antiparallel''): then \(\nabla g_i(z)\cdot\nabla g_j(z)=c\abs{\nabla g_j(z)}^2>0\) for parallel gradients, so the condition demands that no tested point has positively parallel gradients. This is exactly the first sentence of Theorem~\ref{thm:main}.
+\end{itemize}
+The dot is read as the Euclidean inner product \(\ip{a}{b}=\re(a\bar b)\); the source writes the same symbol between a gradient and a tangent vector. With the dot read as the product of two complex numbers, no outcome other than Proposition~\ref{prop:omega}(b) is decided here (open). Whether a zero vector counts as parallel to every vector is moot for the function \(g\) of Lemma~\ref{lem:green}, by the non-vanishing just stated and Proposition~\ref{prop:vertices}(c). It matters only for the zero function (Section~\ref{subsec:whichg}), and only under D-idx.
+
+\subsection{Which function is Huang's \texorpdfstring{\(g\)}{g}?}\label{subsec:whichg}
+The source states which function \(g\) is in six passages: one sentence in \S1.1; two sentences in \S1.3, read as one passage; two sentences in \S2.1, read as two passages; the statement of Lemma~2.3; and the first two sentences of its proof. It also mentions \(g\) in passing elsewhere. These passages can be read in several ways. We first record a lemma that makes most readings equivalent.
+
+\begin{lemma}[Invariance]\label{lem:invariance}
+For constants \(c>0\) and \(b\in\R\), Definition~1.3 for the function \(cg+b\) is the same condition as for \(g\), under each reading of Sections~\ref{subsec:vertices}--\ref{subsec:parallel}.
+\end{lemma}
+
+\begin{proof}
+Replacing \(g\) by \(cg+b\) replaces every \(g_k\) by \(cg_k-b\). The set \(S_{i,j}\) is unchanged. The gradients, in each reading, exist at the same points and are multiplied by \(c\), since each reading is defined through difference quotients or derivatives, which an added constant does not change. So parallelism and the sign of the inner product are unchanged. The pairs tested under D-fun are also the same.
+\end{proof}
+
+\begin{proposition}[The standard Green function]\label{prop:Gstd}
+Read ``the Green's function'' as the standard object, the Green function of \(D\) with pole at \(\infty\) \cite{ransford95}. Then it is the function \(g\) of Lemma~\ref{lem:green}.
+\end{proposition}
+
+\begin{proof}
+The Green function of \(D\) with pole at \(\infty\) is the unique function that is harmonic on \(\C\setminus\Omega\), satisfies \(g(z)-\log\abs{z}=O(1)\) near \(\infty\), is bounded outside each neighbourhood of \(\infty\), and tends to \(0\) at nearly every boundary point (outside a polar set) \cite{ransford95}. The function of Lemma~\ref{lem:green} has all four properties: it is continuous on \(\C\setminus\Int\Omega\) with value \(0\) on \(\partial\Omega\), hence bounded on bounded subsets of \(\C\setminus\Omega\) and convergent to \(0\) at every boundary point. The uniqueness is a cited fact \cite{ransford95}; the supplementary proof document also gives a proof of it from the extended maximum principle.
+\end{proof}
+
+The next lemma decides Huang's description in \S1.3: ``the Green's function \(g\) of a polygon \(\Omega\) is a harmonic function defined on the outside of the polygon. The defining property of \(g\) is that it is a non-negative function with logarithmic growth outside the polygon and vanishes on the edges of the polygon.'' We read ``vanishes on the edges'' as: \(g\) extends continuously by \(0\) to \(\partial\Omega\) (reading \emph{(S1-c)}). We read ``logarithmic growth'' in three ways: \emph{(lg-1)} \(g(z)=\log\abs{z}+O(1)\), or \(g(z)/\log\abs{z}\to1\); \emph{(lg-u)} \(g\) is unbounded and \(g(z)=O(\log\abs{z})\), or \(g(z)\asymp\log\abs{z}\); \emph{(lg-O)} only \(g(z)=O(\log\abs{z})\).
+
+\begin{lemma}\label{lem:S1c}
+The non-negative functions that are harmonic on \(\C\setminus\Omega\), extend continuously by \(0\) to \(\partial\Omega\), and satisfy \(O(\log\abs{z})\) as \(z\to\infty\), are exactly the functions \(cg\) with a constant \(c\ge0\). Hence Huang's \S1.3 description, read as (S1-c), determines his \(g\) as \(g\) under (lg-1); as one of the functions \(cg\), \(c>0\), under (lg-u); and as one of the functions \(cg\), \(c\ge0\), under (lg-O).
+\end{lemma}
+
+\begin{proof}
+Each \(cg\) with \(c\ge0\) has the properties (Lemma~\ref{lem:green}). Conversely let \(\tilde g\) have them. Put \(V(\zeta)=\tilde g(f(\zeta))\) for \(\abs{\zeta}\ge1\) and \(V(\zeta)=-\tilde g(f(1/\bar\zeta))\) for \(0<\abs{\zeta}<1\). By the reflection principle for harmonic functions vanishing continuously on a circle, \(V\) is harmonic on \(\C\setminus\{0\}\). So \(V(re^{it})=a_0+c\log r+\sum_{n\ne0}(a_nr^n+b_nr^{-n})e^{int}\). The symmetry \(V(1/\bar\zeta)=-V(\zeta)\) gives \(a_0=0\) and \(b_n=-a_n\). Since \(\abs{f(\zeta)}\asymp\abs{\zeta}\) near \(\infty\), \(\abs{V(re^{it})}=O(\log r)\) as \(r\to\infty\), and the bound \(\abs{a_nr^n-a_nr^{-n}}\le2\max_t\abs{V(re^{it})}\) forces \(a_n=0\) for \(n\ne0\). So \(V=c\log\abs{\zeta}\), that is, \(\tilde g=cg\), and \(c\ge0\) because \(\tilde g\ge0\). Since \(g-\log\abs{z}\) is bounded near \(\infty\), \(cg-\log\abs{z}=(c-1)\log\abs{z}+O(1)\) and \(cg/\log\abs{z}\to c\), which gives the three cases.
+\end{proof}
+
+By Lemma~\ref{lem:invariance}, Proposition~\ref{prop:Gstd} and Lemma~\ref{lem:S1c} (under (lg-1)) are scope readings, and Theorem~\ref{thm:main} applies to them. The supplementary proof document decides the six passages one by one, alone and together, under each reading of Huang's \(\Omega\). We summarize the kinds of outcome; the precise list is in \S1.3 and \S1.4 (items (5) and (6)) of the supplementary proof document.
+\begin{itemize}
+\item Many readings determine Huang's \(g\) as \(g\), as \(cg\) with \(c>0\), or as \(g+b\). These are scope readings.
+\item Two readings determine Huang's \(g\) as the zero function, each under a condition on the polygon involving its capacity and the energy of its equilibrium measure, and with the zero measure counted as a positive measure. For the zero function, under D-fun no pair is tested and Definition~1.3 holds, with every reading of points without a gradient. Under D-idx with (Vac), it holds if the zero vector is not counted as parallel to itself, and fails if it is. With D-idx and (E) or (E\('\)) the outcome is open.
+\item Some readings leave ``the Green's function \(g\)'' without a unique referent. Then the three evaluations of Section~\ref{subsec:eval} apply, polygon by polygon where the candidates depend on the polygon, with the outcomes stated in the supplementary proof document.
+\item Where a reading admits several candidate functions, two labelled variants are decided: ``every candidate'' (the condition is required for every candidate) and ``some candidate''. For example, for the \S1.3 description alone under (lg-u), every candidate gives the condition for \(g\), so Conjecture~1.5 holds in both variants; under (lg-O) the zero function is a candidate too, and in the variant ``every candidate'' Conjecture~1.5 holds under D-fun, and under D-idx holds or is false according as the zero vector is not or is counted as parallel to itself. For some other passages read alone, and for one combination of two passages under the curve reading, Conjecture~1.5 is false in the variant ``every candidate'', under both readings of ``distinct'', because each convex polygon has a candidate that is not a multiple of \(g\) and has equal non-zero gradients at a point of some \(S_{i,j}\).
+\end{itemize}
+
+\emph{Labels for the passages.} We write (S1) for the \S1.3 description quoted above, (S2) for the first sentence of Huang's \S2.1 (the Green's function of a compact set of positive capacity as the unique harmonic function off its interior that vanishes on its boundary and satisfies a growth condition at \(\infty\)), (S4) for the statement of his Lemma~2.3, and (S5) for the first two sentences of its proof. The readings (S1-w) and (S2-w) require only that the values on \(\partial\Omega\) be \(0\), without continuity. Reading (S5-spec) takes the first assertion of (S5) as what specifies the equilibrium measure, and uses no other sentence of the source for it. Reading (D-none) takes the two passages of \S2.1 to say nothing about the open polygon. Finally, \(\capac(\Omega)\) is the value that the readings give to Huang's symbol \(\capac(\Omega)\), and \(I(\mu)\) is as in Remark~\ref{rem:equilibrium}.
+
+\subsection{Summary of the readings under which Conjecture 1.5 holds}
+
+\begin{theorem}\label{thm:summary}
+Conjecture~1.5 holds under each combination of the following readings:
+\begin{enumerate}[(i)]
+\item Huang's \(\Omega\) is the open polygon; or the closed polygon with the phrase defining \(W_{i,j}\) read as ``contains \(\Int\Omega\)'', equivalently ``meets \(\Omega\)''; or the closed polygonal curve with ``meets \(\Omega\)'' (Proposition~\ref{prop:omega});
+\item V1 with either reading of ``distinct''; V2 with D-fun; or V2 with D-idx in the variant ``some presentation'' (Proposition~\ref{prop:vertices});
+\item (Vac), with each of the six meanings of \(\nabla\) and the variant \rdg{a1\('\)-t}; and, for \rdg{a1\('\)-t}, also (E) and (E\('\)) (Proposition~\ref{prop:gradients});
+\item each reading of ``parallel'', with the dot the Euclidean inner product (Section~\ref{subsec:parallel});
+\item any scope reading of Huang's \(g\) (Lemma~\ref{lem:invariance}), including the standard Green function (Proposition~\ref{prop:Gstd}) and the \S1.3 description alone under (S1-c) and (lg-1) (Lemma~\ref{lem:S1c}); in the variant ``every candidate'', the \S1.3 description alone under (S1-c) with (lg-u), and with (lg-O) under D-fun; and in the variant ``some candidate'', each of the following: (S1-c) alone under (lg-u) or (lg-O); (S1-w) alone; (S2-w) alone, without its uniqueness claim; (S4) alone; (S5) alone under (S5-spec) with \(\capac(\Omega)=e^{I(\mu)}\); the open polygon with (D-none), (S5-spec) with \(\capac(\Omega)=e^{I(\mu)}\), and (S1-c); and, under the curve reading, (S1-w) with (S2-w) without its uniqueness claim. In this item the two variants are taken with (Vac) only: combined with (E\('\)), and with (E) apart from one outcome ``false'' stated in the supplementary proof document, they are open (Section~\ref{subsec:open}, item~(2)).
+\end{enumerate}
+Moreover, under D-fun, with every reading of points without a gradient, a polygon for which the readings chosen determine Huang's \(g\) as the zero function also satisfies Definition~1.3, because no pair is tested.
+\end{theorem}
+
+\begin{proof}
+Combine Theorem~\ref{thm:main} with the results cited in each item.
+\end{proof}
+
+\subsection{What is left open}\label{subsec:open}
+For the following combinations no outcome is claimed. The exact list is the table ``Not decided here'' in \S1.4 of the supplementary proof document; it has twenty rows, each labelled open.
+\begin{enumerate}[(1)]
+\item The readings that determine Huang's \(g\) as the zero function, with D-idx and with (E) or (E\('\)).
+\item Several combinations of the variants ``every candidate'' and ``some candidate'' with particular readings of Huang's passages on \(g\); the two variants combined with (E\('\)), and with (E) apart from one outcome ``false'' stated in the supplementary proof document; and the variant ``some candidate'' under V2 with D-idx in the variant ``every presentation''.
+\item Readings that add one of Huang's further sentences on the equilibrium measure, or on the Green function, to the passages that fix \(g\), or that combine a specification of the equilibrium measure with his support statement or his balayage sentence.
+\item \(W_{i,j}\) read from the caption of Huang's Figure~3 instead of the defining sentence.
+\item Under the closed polygon or the curve, readings that apply Huang's descriptions of \(g\) to the interior of the polygon.
+\item The dot read as the product of two complex numbers, for every outcome other than Proposition~\ref{prop:omega}(b).
+\item Several sub-readings of Huang's descriptions of \(g\): ``harmonic'' read as harmonic on an open set containing \(\C\setminus\Int\Omega\); the \(O(1)\) in \(g(z)=\log\abs{z}+O(1)\) read as a bound on the whole domain; one combination whose boundary step needs a continuity that the reading does not give; readings of the capacity under which a stated equality holds for some convex polygons only; ``capacity'' read otherwise than as logarithmic capacity; under the reading of Huang's unit disc \(\mathbb{D}\) in \S2.1 as the closed disc, ``Riemann mapping function'' read otherwise than in the two decided ways, except where another passage already leaves no referent; and, under the curve, ``the outside of the polygon'' read as \(\C\setminus\Omega\) together with two named sub-readings.
+\item Under V2 with D-idx in the variant ``every presentation'', the polygon-by-polygon outcome in the readings, other than scope readings, in which some convex polygon has a unique candidate \(cg\) with \(c>0\).
+\item Every other combination of the readings and variants above, every reading that the supplementary proof document names but does not decide, and every reading of the printed text that it does not name.
+\end{enumerate}
+
+\section{Checks at the smallest cases}\label{sec:small}
+The following checks are done by hand.
+\begin{itemize}
+\item \emph{Lemma~\ref{lem:U}, one atom.} For a single atom \(x=\abs{x}e^{ia}\) with \(0<a<\delta\), \(G'(\theta)=\frac12k(\sigma_x,\theta-a)\). On \((\delta,2\pi)\), \(\theta-a\in(0,2\pi)\), so the only zero is at \(\theta-a=\pi\), that is, \(\theta^\ast=\pi+a\in(\pi,\pi+\delta)\). There \(\partial_\tau k=(\cosh\sigma\cos\pi-1)/Q^2<0\). This agrees with Lemma~\ref{lem:U}(c).
+\item \emph{Lemma~\ref{lem:U} without \eqref{eq:N}.} For an atom on \(\rho_0\), the zero moves to the end \(\pi\). So \eqref{eq:N} is the right hypothesis for the open-interval statement.
+\item \emph{Triangles.} Every pair is adjacent, \(\delta\) is an interior angle, and Theorem~\ref{thm:A} applies with \(p\) excluded. For a non-obtuse triangle Proposition~\ref{prop:E} applies as well.
+\item \emph{Square, adjacent pair at \(p\), \(\delta=\pi/2\).} The reflection in the diagonal through \(p\) maps the square to itself and exchanges \(\sigma_i\) and \(\sigma_j\), so \(G_r(5\pi/4+t)=G_r(5\pi/4-t)\) for every \(r\). Then \(G_r'\) is odd about \(5\pi/4\), so \(\theta^\ast=5\pi/4\in(\pi,3\pi/2)\), as Lemma~\ref{lem:U}(c) requires. On the diagonal (\(\varphi=\pi/4\)), \(\theta_w=3\pi/4\) and \(\theta_u=7\pi/4\) lie symmetrically about \(\theta^\ast\), consistent with Lemma~\ref{lem:U}(e).
+\item \emph{Rectangle, opposite edges.} This is the strip case of Proposition~\ref{prop:E}: the line through \(z\) parallel to the edges separates \(\sigma_iW\) from \(\sigma_jW\).
+\end{itemize}
+
+\section{What we do not assess}\label{sec:huang4}
+Theorem~\ref{thm:A} and Proposition~\ref{prop:E} show that on \(S_{i,j}\), minus the common vertex for an adjacent pair, the gradients are never \emph{positively} parallel. The hypothesis of Huang's Proposition~4.2 is Definition~1.3 itself, which Theorem~\ref{thm:main} establishes under the readings of Section~\ref{sec:readings}. The first paragraph of Huang's proof of Proposition~4.2 derives from Definition~1.3, together with his claim that the two gradients point in exactly opposite directions only at a point \(m_{i,j}\), that \(\nabla g_i\) and \(\nabla g_j\) cannot be parallel on \(S_{i,j}\) away from \(m_{i,j}\). That statement is stronger than ours: it also excludes opposite gradients at points of \(S_{i,j}\) other than \(m_{i,j}\). Nothing here shows where such points lie, and Theorem~\ref{thm:main} does not need it. So we do not verify that step of Huang's proof, nor the uniqueness of the maximum \(m_{i,j}\) (his Lemma~4.1), which the statement of his Proposition~4.2 uses. Whether these steps hold, and whether the rest of Huang's Sections~4--5 then yields a skeleton, is not assessed here (status: open). In particular, the existence of electrostatic skeletons is stated in this paper only as the consequence, conditional on Huang's Theorem~1.4, given in Section~\ref{subsec:main}.
+
+\section{Computer verification}\label{sec:compver}
+
+No step of the proof depends on a computation. Every inequality in Sections~\ref{sec:setting}--\ref{sec:proofmain} is proved by hand. The only algebra is the derivative \eqref{eq:K1} and the identities \eqref{eq:K2}, \eqref{eq:K2b}, all derived in full. Lemma~\ref{lem:K3} uses only the monotonicity of sine on explicit intervals and the addition formulas. No floating-point number is used as a fact. So there is nothing to certify, and no certificate exists.
+
+Two kinds of computation accompany the proof. They are listed here with their commands and archived outputs. All paths are relative to the folder that accompanies this paper; \file{REPRODUCE.md} there gives every command, version and expected output. The supplementary proof document is \file{proof/PROOF.md}.
+
+\subsection{Quotation check}
+\emph{What it checks.} The script \file{proof/scripts/quote_check.py} extracts every span between double quotes in the supplementary proof document and tests it against \file{proof/src/huang.txt}, a text extract of the arXiv HTML rendering of \cite{huang26} (version~1, fetched 2026-11-28; \file{proof/src/huang.html}). These two files are omitted from the public copy, because the licence of the source does not permit redistribution; \file{REPRODUCE.md} says how to obtain them. The test is a substring match after a stated normalization (apostrophes, \texttt{\textbackslash backslash} read as \texttt{\textbackslash setminus}, two macro expansions, bold markers, whitespace, thin spaces and braces around single characters). One formula is tested against the HTML file. Spans that are not quotations of Huang (mentions of terms, labels, titles, quotations of working notes) are explained by stated rules.
+
+\emph{Range and result.} 259 spans: 145 pass the match tests (one of them by the test against the HTML file), 114 are explained, and 0 are unexplained. The output line is
+\begin{verbatim}
+SUMMARY MATCH=144 MATCH-HTML=1 NOT-A-QUOTATION=114 UNEXPLAINED=0
+\end{verbatim}
+
+\emph{Command}, run in the folder \file{proof/} (Python 3.12.10, standard library only):
+\begin{verbatim}
+python -I scripts/quote_check.py PROOF.md src/huang.txt src/huang.html
+\end{verbatim}
+
+\emph{Archived output.} \file{proof/scripts/out/2026-11-29-pass/quote_check.out}, with SHA-256 \texttt{dd014840a4fe074df621f63de49bd79fe85e683b181c44219899366cd46febeb} and the hashes of the script and inputs in \file{MANIFEST.txt} next to it (the hash recorded there for the supplementary proof document is that of the reviewed version). The command reproduces this file byte for byte, on the reviewed version and on the public copy alike.
+
+\emph{What it does not establish.} A substring test has no context: a short span counts as a match whenever its text occurs anywhere in the source. The quotations in Section~\ref{subsec:huang} of this paper were checked against the source copy by hand.
+
+\subsection{Numerical cross-checks}
+These are floating-point experiments, except one exact polynomial computation. Each was run by one implementation. They are evidence for the lemmas, not part of the proof, and not certificates. Status: numerical.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{6.0cm}@{}}
+\toprule
+Check & What & Result (archived) \\
+\midrule
+\endhead
+K1 & the derivative \eqref{eq:K1} against a 40-digit numerical derivative, at 200 random points & agrees; maximal relative error \(7.06\cdot10^{-42}\) \\
+K2 & the identities \eqref{eq:K2}, \eqref{eq:K2b} as exact polynomial identities modulo \(s^2+c^2-1\) (sympy) & identically \(0\) \\
+K3 & Lemma~\ref{lem:K3}(i), (ii) on 20,000 pairs \((\delta,\theta)\), including all case boundaries & (i) holds up to rounding (largest value \(5.05\cdot10^{-16}\); \(0\) is attained at an end of \(I_\theta\), as in the proof); (ii) holds (largest value of \(\lambda\sin\tau\) is \(0.999619\)) \\
+K4 & Lemma~\ref{lem:U} on random measures satisfying \eqref{eq:N}: two-atom boundary configurations, mixed atoms, panel (piecewise-constant) measures on 233 random convex polygons; 6 circles each & 0 failures on 5,346 circles from the 891 generated measures that satisfy \eqref{eq:N}; the 9 generated measures that violate \eqref{eq:N} were skipped \\
+K5 & one atom: \(G'(\pi+a)=0\) & agrees \\
+K6 & Theorem~\ref{thm:A} for triangles: a panel approximation of the equilibrium measure of 18 triangles (apex angles \(\pi/3\) to \(0.97\pi\)), points of \(S_{i,j}\) on circles about the apex, sign test of Theorem~\ref{thm:A}(i) & 16 of 18 triangles: panel charges positive, 229 points of \(S_{i,j}\), 0 failures. For 2 triangles (apex angle \(0.97\pi\)) the panel solve gave a negative charge, so the test does not apply to them \\
+\midrule
+earlier & Lemma~\ref{lem:U} on 600 random measures with 1 to 6 atoms & 4,800 circles, 0 circles without exactly one sign change in \((\pi,\pi+\delta)\) \\
+survey & the sign test of Theorem~\ref{thm:A}(i) for pairs with \(\delta>\pi/2\), on polygons from 12 shape families, with two independent implementations & 10,408 pairs from 4,822 shapes, all with the first implementation and 1,280 of them also with the second; 0 failures in each; 37 zero-count flags (1 with the first implementation, 36 with the second), recorded as grid artefacts \\
+\bottomrule
+\end{longtable}
+
+\emph{Commands and outputs.} Checks K1--K6, run in \file{proof/prover/} (about 3.5 minutes), output \file{proof/prover/kernel_check_out.txt}:
+\begin{verbatim}
+python -I kernel_check.py
+\end{verbatim}
+The earlier run, in \file{proof/plans/P2/} (about 6 seconds), output \file{lemma_u_check_out.txt} there:
+\begin{verbatim}
+python -I lemma_u_check.py
+\end{verbatim}
+The survey totals, in \file{proof/plans/P2/}, output \file{summary.txt} there:
+\begin{verbatim}
+python -I summarize.py run2_part1/survey_s*.jsonl survey_p2_s*.jsonl
+\end{verbatim}
+This last command aggregates the archived survey records; it does not rerun the survey. The survey script \file{rsd_survey.py} is included for reference only: it imports two modules of the original working tree that are not included, so it does not run from this folder. Versions: Python 3.12.10, numpy 2.5.5, scipy 1.18.1, mpmath 1.3.0, sympy 1.14.0. All three commands were rerun on 2026-11-29 and reproduced the archived outputs (line endings aside); the reruns are archived in \file{proof/final-gate/} and \file{reruns/}.
+
+\section{Formal verification}\label{sec:formal}
+
+Nothing in this paper is formalized in Lean or in any other proof assistant. No formalization was attempted.
+
+The final check before release records the feasibility assessment of the supplementary proof document as follows. The kernel inequality (the identities \eqref{eq:K2}, \eqref{eq:K2b} and Lemma~\ref{lem:K3}), the kernel formula \eqref{eq:K1} with Lemma~\ref{lem:D}(b), Lemma~\ref{lem:U} for a general measure, and an abstract form of Theorem~\ref{thm:A} and Proposition~\ref{prop:E} were rated feasible. The identification with Huang's Green function was rated infeasible, because Mathlib has no logarithmic potential theory. This is an assessment only; none of it has been carried out.
+
+\section{Verification status and review record}\label{sec:status}
+
+\textbf{Expert verification required.} Verified so far with:
+\begin{itemize}
+\item \emph{Internal review by AI referees.} Anthropic Claude models, each reviewing the full supplementary proof document blind to the others: a checker (Opus), an adversarial referee (Fable), and, from the second round, an arbiter (Sonnet). Nine rounds were run on 2026-11-28 and 2026-11-29, each on a fixed commit of the supplementary proof document; the last reviewed commit is \texttt{b7625ee}. Rounds 1 to 4 reported minor issues only; major issues were reported in rounds 5 to 9. In round 6 the major issues lay in the treatment of the readings, together with one circular step, and the main line of the proof was not broken. The round records note no error in the in-scope mathematics in rounds 7, 8 and 9; the major issues of rounds 7 and 8 concerned outcomes stated for particular readings beyond their support, and were resolved by labelling those combinations open (Section~\ref{subsec:open}). In round 8 the arbiter accepted with no issue. In round 9 the checker reported one major item (a clause of the summary paragraph stated without the qualifiers of the main statement) and five minor items, the adversarial referee six minor items, and the arbiter two minor items. All were fixed, the fixes were checked item by item against the referees' items, and the proof was accepted on that basis, without a tenth round.
+\item \emph{Limits of the review record.} No commit received two reviews with zero issues. The two later commits that fixed the round-9 items and synchronized the status words were checked item by item by the AI system that coordinated the review (not a referee).
+\item \emph{Mechanical quotation check}, and \emph{numerical cross-checks}, as in Section~\ref{sec:compver}. These are not certificates.
+\item \emph{No formalization} (Section~\ref{sec:formal}).
+\end{itemize}
+
+\emph{Status of the claims.} Theorem~\ref{thm:main}, Theorems~\ref{thm:A} and~\ref{thm:summary}, Proposition~\ref{prop:E}, all lemmas, and Propositions~\ref{prop:omega}, \ref{prop:vertices}, \ref{prop:gradients} and~\ref{prop:Gstd}: proved (hand proofs, passed the internal review above). The cited facts (Fact~\ref{fact:cara}; the facts of potential theory in Remark~\ref{rem:equilibrium} and Proposition~\ref{prop:Gstd}) are published results, cited and not re-reviewed. The numerical cross-checks: numerical. The combinations of Section~\ref{subsec:open}, and Section~\ref{sec:huang4}: open. The existence of electrostatic skeletons: conditional on Huang's Theorem~1.4 (Section~\ref{subsec:main}); not claimed unconditionally.
+
+\emph{Correspondence with the supplementary proof document.} The results of this paper appear in \file{proof/PROOF.md} as follows: Lemma~\ref{lem:G} and Lemma~\ref{lem:Gf} are Lemma~G; Lemma~\ref{lem:green} is P5(b); Lemma~\ref{lem:Pprime} is Lemma~P\('\) (\S2.3); Remark~\ref{rem:equilibrium} is Lemma~P; Lemmas~\ref{lem:S}, \ref{lem:D} and~\ref{lem:C} are Lemmas~S, D and~C (for the measure \(\omega\), \S2.3); Lemma~\ref{lem:V} is Lemma~V; Lemma~\ref{lem:R} is Lemma~R; Lemma~\ref{lem:U} is Lemma~U, with \eqref{eq:K1}, \eqref{eq:K2} and Lemma~\ref{lem:K3} as (K1), (K2) and (K3); Theorem~\ref{thm:A} is Theorem~A; Proposition~\ref{prop:E} is Proposition~E; Theorem~\ref{thm:main} and Theorem~\ref{thm:summary} are the Main Theorem (\S1.4, \S7); Section~\ref{sec:readings} is \S1.3 (readings R0--R6) and \S1.4. Lemma~\ref{lem:huangreflection} is the check of Huang's reflection formula in \S1.2; Lemmas~\ref{lem:localform} and~\ref{lem:corner} are part of the proof of Lemma~V; Lemma~\ref{lem:invariance}, Proposition~\ref{prop:Gstd} and Lemma~\ref{lem:S1c} are the invariance, (G-std) and (S1-c) parts of reading R6.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{baernstein19}
+A.~Baernstein~II, \emph{Symmetrization in Analysis}, Cambridge University Press, Cambridge, 2019. \href{https://doi.org/10.1017/9781139020244}{doi:10.1017/9781139020244}.
+
+\bibitem{baernstein-taylor76}
+A.~Baernstein~II and B.~A.~Taylor, \emph{Spherical rearrangements, subharmonic functions, and \(*\)-functions in \(n\)-space}, Duke Math. J. \textbf{43} (1976), no.~2, 245--268. \href{https://doi.org/10.1215/S0012-7094-76-04322-2}{doi:10.1215/S0012-7094-76-04322-2}.
+
+\bibitem{brock-solynin00}
+F.~Brock and A.~Solynin, \emph{An approach to symmetrization via polarization}, Trans. Amer. Math. Soc. \textbf{352} (2000), no.~4, 1759--1796. \href{https://doi.org/10.1090/S0002-9947-99-02558-1}{doi:10.1090/S0002-9947-99-02558-1}.
+
+\bibitem{driscoll-trefethen02}
+T.~A.~Driscoll and L.~N.~Trefethen, \emph{Schwarz--Christoffel Mapping}, Cambridge University Press, Cambridge, 2002. \href{https://doi.org/10.1017/CBO9780511546808}{doi:10.1017/CBO9780511546808}.
+
+\bibitem{dubinin14}
+V.~N.~Dubinin, \emph{Condenser Capacities and Symmetrization in Geometric Function Theory}, Springer Basel, 2014. \href{https://doi.org/10.1007/978-3-0348-0843-9}{doi:10.1007/978-3-0348-0843-9}.
+
+\bibitem{elr13}
+A.~Eremenko, E.~Lundberg and K.~Ramachandran, \emph{Electrostatic skeletons}, preprint, \href{https://arxiv.org/abs/1309.5483}{arXiv:1309.5483} (v1 2013-09-21, v3 2013-11-17).
+
+\bibitem{garnett-marshall05}
+J.~B.~Garnett and D.~E.~Marshall, \emph{Harmonic Measure}, Cambridge University Press, Cambridge, 2005. \href{https://doi.org/10.1017/CBO9780511546617}{doi:10.1017/CBO9780511546617}.
+
+\bibitem{huang26}
+L.~Huang, \emph{Electrostatic skeletons and condition of strict descent}, preprint, \href{https://arxiv.org/abs/2604.03861}{arXiv:2604.03861} (v1, 2026-04-04).
+
+\bibitem{lr15}
+E.~Lundberg and K.~Ramachandran, \emph{Electrostatic skeletons}, Ann. Acad. Sci. Fenn. Math. \textbf{40} (2015), no.~1, 397--401. \href{https://doi.org/10.5186/aasfm.2015.4020}{doi:10.5186/aasfm.2015.4020}.
+
+\bibitem{lt13}
+E.~Lundberg and V.~Totik, \emph{Lemniscate growth}, Anal. Math. Phys. \textbf{3} (2013), no.~1, 45--62. \href{https://doi.org/10.1007/s13324-012-0038-1}{doi:10.1007/s13324-012-0038-1}.
+
+\bibitem{pommerenke92}
+Ch.~Pommerenke, \emph{Boundary Behaviour of Conformal Maps}, Grundlehren der mathematischen Wissenschaften, Springer, Berlin, 1992. \href{https://doi.org/10.1007/978-3-662-02770-7}{doi:10.1007/978-3-662-02770-7}.
+
+\bibitem{quah-strulovici12}
+J.~K.-H.~Quah and B.~Strulovici, \emph{Aggregating the single crossing property}, Econometrica \textbf{80} (2012), no.~5, 2333--2348. \href{https://doi.org/10.3982/ECTA9869}{doi:10.3982/ECTA9869}.
+
+\bibitem{ransford95}
+T.~Ransford, \emph{Potential Theory in the Complex Plane}, Cambridge University Press, Cambridge, 1995. \href{https://doi.org/10.1017/CBO9780511623776}{doi:10.1017/CBO9780511623776}.
+
+\bibitem{saff-totik97}
+E.~B.~Saff and V.~Totik, \emph{Logarithmic Potentials with External Fields}, Grundlehren der mathematischen Wissenschaften, Springer, Berlin, 1997. \href{https://doi.org/10.1007/978-3-662-03329-6}{doi:10.1007/978-3-662-03329-6}.
+
+\bibitem{wolontis52}
+V.~Wolontis, \emph{Properties of conformal invariants}, Amer. J. Math. \textbf{74} (1952), no.~3, 587--606. \href{https://doi.org/10.2307/2372264}{doi:10.2307/2372264}.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

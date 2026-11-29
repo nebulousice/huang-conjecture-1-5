@@ -1,0 +1,4 @@
+1  kernel: max of N/((1-cos tau) cosh s) over 800 random (delta, theta) x grid = -1.881e-13  (claim: < 0)
+2  Lemma U: 4800 circles, 600 random measures (1..6 atoms, radii 1e-3..1e3, half the atoms on the wedge edges, delta up to pi - 1e-3): 0 circles without exactly one sign change in (pi, pi+delta)
+3  (k' + lambda k) D^2 - [cosh s (cos t + lambda sin t) - 1 - lambda sin t cos t] = 0 ; A - 1 - lambda sin cos - (1 - cos)(lambda sin - 1) = 0
+exit=0

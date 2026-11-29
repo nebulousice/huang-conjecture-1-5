@@ -1,0 +1,30 @@
+Archive: targets/eremenko-skeleton-quad/scripts/out/2026-11-29-pass/
+Run date: 2026-11-29 (status-word sync after the pass of review: review round R9 at b7625ee, fixes verified item by item by the orchestrator, human decision 2026-11-29; working tree on top of commit 70668dd, PROOF.md not yet committed)
+Platform: Windows 11 Home 10.0.26200, Git Bash (MINGW64)
+Tool: Python 3.12.10, standard library only
+Script: scripts/quote_check.py, unchanged since the archives scripts/out/2026-11-29/, scripts/out/2026-11-29-r6/, scripts/out/2026-11-29-r7/, scripts/out/2026-11-29-r8/ and scripts/out/2026-11-29-r9/ (same sha256 as recorded there)
+
+Command (run from targets/eremenko-skeleton-quad):
+  python -I scripts/quote_check.py PROOF.md src/huang.txt src/huang.html > scripts/out/2026-11-29-pass/quote_check.out
+Exit status: 0
+Result line: SUMMARY MATCH=144 MATCH-HTML=1 NOT-A-QUOTATION=114 UNEXPLAINED=0
+  (259 spans: 145 pass the script's match tests, 114 explained, 0 unexplained)
+Change from the r9 archive (259 spans: 144 pass, 115 explained), all from the status-word sync in PROOF.md (no mathematical change):
+  1 span moved from NOT-A-QUOTATION to MATCH: PROOF.md line 7 span "proved" (was "proposed"; PROOF.md header, paragraph "Status of the whole argument",
+    the sentence on the status words of the readings R0-R6 and the table of 1.5). The word proved occurs in src/huang.txt, so the substring test passes; like
+    the span "numerical" it is a mention of a status word, not a quotation of a sentence of Huang (stated in PROOF.md 1.2, quotation rule).
+  No other span was added or removed. Other differences are line numbers only (PROOF.md gained 2 lines after line 3: a blank line and the dated header line,
+    so every span from line 4 on is 2 lines lower than in the r9 archive).
+  Net: MATCH 143 -> 144, MATCH-HTML 1 -> 1, NOT-A-QUOTATION 115 -> 114, UNEXPLAINED 0 -> 0.
+What the match tests do not establish is stated in PROOF.md 1.2 (quotation rule). The script was not changed.
+
+The script prints its own first line (Python version and command) and last line (exit status) and writes LF line endings, so the command above
+reproduces quote_check.out byte for byte (checked: a second run piped to cmp gave no difference). No line of the output was edited by hand.
+The folder was created in this sync; the run was repeated after the last edit of PROOF.md, and the file kept is the output of that last run.
+
+sha256 (of the working-tree files at the time of the run; PROOF.md and quote_check.out have LF line endings)
+  b26330ae99439bd32f057872fec63bf9929670733828d4139805724728cd0306  scripts/quote_check.py
+  d5f6d27a3be6e6fbb01cbc3f80254bac3863478d94ef58b197c385a9aa95c49c  PROOF.md
+  5b30af5185489eb8241fd6834042a92fea5239dc2e93eee0850a65061f4c9fe1  src/huang.txt
+  0170d6bee1270b193fcb0d41ef6f43ef02cbc1623c3578051dd7100c525fb660  src/huang.html
+  dd014840a4fe074df621f63de49bd79fe85e683b181c44219899366cd46febeb  scripts/out/2026-11-29-pass/quote_check.out

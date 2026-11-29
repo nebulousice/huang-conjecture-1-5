@@ -1,0 +1,14 @@
+K1  ok    kernel formula, 200 random points, max rel. error 7.06e-42
+K2  ok    polynomial identity mod s^2+c^2-1: 0; factorisation: 0; k_tau numerator = C c - 1: 0
+K3  ok    lambda claim on 20000 (delta, theta) pairs (case 3/1/2 counts [3078, 13844, 3078]): max(cos+lam sin) = 5.05e-16 (0 is attained at an interval end, as in the proof), max lam sin = 0.999619 (< 1)
+K4  ok    Lemma U: 5346 circles on 900 random measures (two-atom boundary configurations, mixed atoms, panel measures on 233 convex polygons); delta up to pi - 1e-3; 0 failures; 9 generated measures violate (N) (all mass on one boundary ray) and were skipped
+K5  ok    one atom: R(pi + arg x) = 0 to 1.4e-16; uniqueness is K4's two-ray case with one weight -> 0
+   K6 note: delta/pi=0.97 a=1.0 b=0.4: cosine-graded mesh: nonpositive panel charge (min q*len = -9.08e-03, at panel 60 of 180); retry with algebraic grading q=6, 120 panels per edge, clipping negative charges below 1e-9 of the max
+   K6 note: retry result: None nonpositive panel charge (min q*len = -1.20e-11, at panel 1 of 360)
+   K6 note: algebraic grading: nonpositive panel charge (min q*len = -1.20e-11, at panel 1 of 360)
+   K6 note: delta/pi=0.97 a=0.3 b=1.0: cosine-graded mesh: nonpositive panel charge (min q*len = -1.18e-02, at panel 119 of 180); retry with algebraic grading q=6, 120 panels per edge, clipping negative charges below 1e-9 of the max
+   K6 note: retry result: None nonpositive panel charge (min q*len = -6.47e-07, at panel 238 of 360)
+   K6 note: algebraic grading: nonpositive panel charge (min q*len = -6.47e-07, at panel 238 of 360)
+K6  ok    triangles (apex angle pi/3 .. 0.97 pi): 18 triangles, panel charges all positive in 16, 229 points of S_ij found on circles about the apex, 0 RSD failures; NOT APPLICABLE to 2 triangle(s): the panel solve did not give a positive measure
+ALL CHECKS PASS
+exit=0

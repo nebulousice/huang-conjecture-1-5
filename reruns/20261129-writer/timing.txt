@@ -1,0 +1,8 @@
+quote_check exit=0 seconds=1
+quote_check: identical to archive
+lemma_u_check exit=0 seconds=5
+summarize exit=0 seconds=2
+kernel_check exit=0 seconds=203
+lemma_u_check: identical to archive (line endings aside)
+summarize: identical to archive (line endings aside)
+kernel_check: identical to archive (line endings aside; archive has an extra exit=0 line)

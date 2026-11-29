@@ -1,0 +1,262 @@
+# python 3.12.10; command (from targets/eremenko-skeleton-quad): python -I scripts/quote_check.py PROOF.md src/huang.txt src/huang.html
+MATCH	PROOF.md:7	proved
+MATCH	PROOF.md:7	numerical
+NOT-A-QUOTATION	PROOF.md:7	cited external input	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:9	Review round R1	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:9	review round R2	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:15	vertices
+MATCH	PROOF.md:15	two distinct Schwarz reflections
+MATCH	PROOF.md:15	$\nabla g_i(z)$
+MATCH	PROOF.md:15	parallel
+NOT-A-QUOTATION	PROOF.md:15	vacuous	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:15	no literal truth value	[label of an evaluation (R0, R2, R6)]
+NOT-A-QUOTATION	PROOF.md:15	false	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:15	distinct
+MATCH	PROOF.md:15	All convex polygons satisfy
+NOT-A-QUOTATION	PROOF.md:15	every presentation satisfies	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:15	the component of $\mathbb C\setminus(\ell_{i}\cup\ell_{j})$ that contains $\Omega$
+MATCH	PROOF.md:15	the Green's function $g$
+NOT-A-QUOTATION	PROOF.md:15	vacuous	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:15	every presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:15	every candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:15	some candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:15	logarithmic growth
+MATCH	PROOF.md:16	gradient
+NOT-A-QUOTATION	PROOF.md:16	for an adjacent pair $p\in L_i$	[quotation of the working notes plans/P2/LAB.md, not of Huang]
+NOT-A-QUOTATION	PROOF.md:18	interior of the visual cone	[quotation of the working notes plans/P2/LAB.md, not of Huang]
+NOT-A-QUOTATION	PROOF.md:21	number not asserted	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:27	Uniqueness without the book	[title of a paragraph of PROOF.md (after P5)]
+NOT-A-QUOTATION	PROOF.md:32	every presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:32	gradient
+MATCH	PROOF.md:32	the component of $\mathbb C\setminus(\ell_{i}\cup\ell_{j})$ that contains $\Omega$
+MATCH	PROOF.md:32	the Green's function $g$
+NOT-A-QUOTATION	PROOF.md:32	vacuous	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:32	false	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:32	every candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:32	every candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:55	Green’s
+NOT-A-QUOTATION	PROOF.md:55	<	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:55	We set
+NOT-A-QUOTATION	PROOF.md:55	<	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH-HTML	PROOF.md:57	**Definition 1.3** (Condition of Strict Descent). We say a convex polygon $\Omega$ satisfies the strict descen	[N8]
+MATCH	PROOF.md:58	**Conjecture 1.5.** All convex polygons satisfy the strict descent condition.
+MATCH	PROOF.md:59	Given an edge $[a,b]$ of the polygon, we can reflect the Green function using Schwarz reflection with respect 
+MATCH	PROOF.md:59	$\tilde{g}(z)=-g\left(a+\frac{b-a}{\overline{b-a}}(\overline{z-a})\right).$
+MATCH	PROOF.md:59	We shall denote the Schwarz reflection of $g$ with respect to $L_{i}$ by $g_{i}$ .
+MATCH	PROOF.md:60	(on $\ell_{i}$ for instance, we have $g_{i}(z)=-g(z)$ )
+MATCH	PROOF.md:60	We set
+MATCH	PROOF.md:60	$S_{i,j}:=\left\{z\in W_{i,j}:g_{i}(z)=g_{j}(z)\right\}.$
+NOT-A-QUOTATION	PROOF.md:64	some presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:64	every presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:66	Given a precompact domain $\Omega\subseteq\mathbb R^{2}$
+MATCH	PROOF.md:66	and $\mathop{\mathrm{supp}}\mu$ is inside $\overline{\Omega}$ and contains no simple loops
+MATCH	PROOF.md:66	Given a Jordan domain $\Omega$ with its Green's function $g:\mathbb C\setminus\Omega\to\mathbb R$
+MATCH	PROOF.md:66	Given a convex polygon $\Omega$
+MATCH	PROOF.md:66	Note that given each pair of $g_{i}$ and $g_{j}$ , we can extend both functions to the component of $\mathbb C
+NOT-A-QUOTATION	PROOF.md:68	vacuous	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:68	$z\in S_{i,j}$ such that $\nabla g_i(z)$ is parallel to $\nabla g_j(z)$
+NOT-A-QUOTATION	PROOF.md:68	no literal truth value	[label of an evaluation (R0, R2, R6)]
+NOT-A-QUOTATION	PROOF.md:68	false	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:68	the component of $\mathbb C\setminus(\ell_{i}\cup\ell_{j})$ that contains $\mathop{\mathrm{Int}}\Omega$	[our labelled variant of Huang's phrase (R0), not a quotation]
+NOT-A-QUOTATION	PROOF.md:68	the component of $\mathbb C\setminus(\ell_{i}\cup\ell_{j})$ that meets $\Omega$	[our labelled variant of Huang's phrase (R0), not a quotation]
+MATCH	PROOF.md:69	polygon
+MATCH	PROOF.md:69	a positive measure supported on a tree inside the polygon that recovers the Green's function with its potentia
+MATCH	PROOF.md:69	the regular $m$ -gon $\mathrm{Conv}\left\{z|z^{m}=1\right\}$
+NOT-A-QUOTATION	PROOF.md:69	the component of $\mathbb C\setminus(\ell_{i}\cup\ell_{j})$ that meets $\Omega$	[our labelled variant of Huang's phrase (R0), not a quotation]
+MATCH	PROOF.md:70	distinct
+NOT-A-QUOTATION	PROOF.md:71	Vertices	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:71	Given a convex polygon $\Omega$ , we denote its vertices as $z_{1},\dots,z_{n}\in\mathbb C$ and edges which ar
+NOT-A-QUOTATION	PROOF.md:71	flat vertices	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:71	at each vertex, the internal angles of the domain is strictly less than $\pi$
+MATCH	PROOF.md:71	the analytic quadrilaterals and triangles that arise as the level sets of $g_{\max}$
+MATCH	PROOF.md:72	two distinct Schwarz reflections $g_i$ and $g_j$
+MATCH	PROOF.md:73	distinct
+MATCH	PROOF.md:75	gradient
+MATCH	PROOF.md:75	parallel
+MATCH	PROOF.md:76	gradient
+MATCH	PROOF.md:77	All convex polygons satisfy the strict descent condition
+NOT-A-QUOTATION	PROOF.md:77	every presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:77	some presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:78	some presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:78	every presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:78	gradient
+MATCH	PROOF.md:79	$\nabla g_i(z)$
+MATCH	PROOF.md:79	we can extend both functions to the component of $\mathbb C\setminus(\ell_{i}\cup\ell_{j})$ that contains $\Om
+MATCH	PROOF.md:79	both $g_{i}$ and $g_{j}$ can be further extended continuously to $\partial W_{i,j}$
+NOT-A-QUOTATION	PROOF.md:81	$S_{i,j}\setminus\{p\}$	[mention of our notation (R2, Notation)]
+NOT-A-QUOTATION	PROOF.md:83	vacuous	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:83	false	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:83	no literal truth value	[label of an evaluation (R0, R2, R6)]
+MATCH	PROOF.md:84	$z\in S_{i,j}$ such that $\nabla g_i(z)$ is parallel to $\nabla g_j(z)$
+NOT-A-QUOTATION	PROOF.md:85	false	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:85	tested	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:85	gradient
+NOT-A-QUOTATION	PROOF.md:86	no literal truth value	[label of an evaluation (R0, R2, R6)]
+NOT-A-QUOTATION	PROOF.md:86	tested	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:86	$\Omega$ satisfies the strict descent condition
+NOT-A-QUOTATION	PROOF.md:86	no literal truth value	[label of an evaluation (R0, R2, R6)]
+MATCH	PROOF.md:90	$\nabla g_i(z)$
+MATCH	PROOF.md:106	parallel
+MATCH	PROOF.md:108	parallel
+NOT-A-QUOTATION	PROOF.md:110	every candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:111	Green function of $\mathbb C\setminus\overline\Omega$ with pole at infinity	[the phrase earlier misattributed to Huang; R6 states that it is not in the source and withdraws it]
+NOT-A-QUOTATION	PROOF.md:111	pole	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:111	in three sentences	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:112	for a precompact domain $\Omega$
+MATCH	PROOF.md:112	Note that the condition $U^{\mu}|_{\Omega^{C}}=U^{\mu_{E}}|_{\Omega^{C}}$ is equivalent to requiring that $-U^
+MATCH	PROOF.md:113	First note that the Green's function $g$ of a polygon $\Omega$ is a harmonic function defined on the outside o
+MATCH	PROOF.md:114	Given a compact set $D\subseteq\mathbb{C}$ with positive capacity, the Green's function $g:\mathbb{C}\setminus
+MATCH	PROOF.md:115	When $\widehat{\mathbb{C}}\setminus D$ is simply-connected, we have $g(z)=\log|f(z)|$ , where $f:\widehat{\mat
+MATCH	PROOF.md:116	Given a Jordan domain $\Omega$ with its Green's function $g:\mathbb{C}\setminus\Omega\to\mathbb{R}$ , suppose 
+MATCH	PROOF.md:117	Let $g_{0}$ be the extension of $g$ such that $g_{0}(z)=0$ for $z\in\Omega$ . Then we know that the equilibriu
+MATCH	PROOF.md:118	the set $\left\{z:|f(z)|=r\right\}$
+MATCH	PROOF.md:118	the equipotential line of the Green's function
+MATCH	PROOF.md:118	$\displaystyle g(z)$
+MATCH	PROOF.md:118	$\displaystyle=-\log\mathrm{Cap}(\Omega)-\int\log\frac{1}{|z-w|}d\mu_{E}(w)$
+MATCH	PROOF.md:119	Since the support of the equilibrium $\mu_{E}$ (which is $\partial\Omega$ ) lies on
+MATCH	PROOF.md:119	Let $\mu_{E}$ be the equilibrium measure of $\Omega$ .
+MATCH	PROOF.md:119	The equilibrium measure $\mu_{E}$ of the polygon is the loop measure of the regular loop
+MATCH	PROOF.md:119	Given a convex polygon $\Omega$ , we note that $\mu_{E}$ is the loop measure of
+MATCH	PROOF.md:121	a finite, compactly supported positive Borel measure $\mu$
+MATCH	PROOF.md:121	$U^{\mu}(z)=\int\log\frac{1}{|z-w|}~d\mu(w).$
+MATCH	PROOF.md:121	the equilibrium measure
+MATCH	PROOF.md:124	harmonic
+MATCH	PROOF.md:125	the unique harmonic function
+MATCH	PROOF.md:126	harmonic
+MATCH	PROOF.md:127	$f:\widehat{\mathbb{C}}\setminus D\to\widehat{\mathbb{C}}\setminus\overline{\mathbb{D}}$ be the biholomorphic 
+MATCH	PROOF.md:127	a conformal map $f:\mathbb{D}\to\widehat{\mathbb{C}}$ that is continuous on $\overline{\mathbb{D}}$
+MATCH	PROOF.md:127	where $f:\widehat{\mathbb{C}}\setminus D\to\widehat{\mathbb{C}}\setminus\mathbb{D}$ is the unique Riemann mapp
+MATCH	PROOF.md:129	into
+MATCH	PROOF.md:129	Riemann mapping function
+MATCH	PROOF.md:130	Riemann mapping function
+MATCH	PROOF.md:132	the unique Riemann mapping function
+MATCH	PROOF.md:133	is the unique Riemann mapping function
+MATCH	PROOF.md:133	Riemann mapping function
+MATCH	PROOF.md:133	Riemann mapping function
+MATCH	PROOF.md:134	both $g_{i}$ and $g_{j}$ can be further extended continuously to $\partial W_{i,j}$
+MATCH	PROOF.md:135	vanishes on the edges
+MATCH	PROOF.md:135	logarithmic growth
+MATCH	PROOF.md:137	harmonic
+MATCH	PROOF.md:137	harmonic
+MATCH	PROOF.md:138	for a precompact domain $\Omega$
+MATCH	PROOF.md:138	a Jordan domain $\Omega$
+MATCH	PROOF.md:138	a compact set $D\subseteq\mathbb{C}$
+MATCH	PROOF.md:141	When $\widehat{\mathbb{C}}\setminus D$ is simply-connected
+MATCH	PROOF.md:142	positive capacity
+MATCH	PROOF.md:142	capacity
+MATCH	PROOF.md:142	capacity
+MATCH	PROOF.md:144	outside $\Omega$
+MATCH	PROOF.md:145	the equilibrium measure $\mu_{E}$
+MATCH	PROOF.md:149	the equilibrium measure
+MATCH	PROOF.md:149	the equilibrium measure $\mu_{E}$
+NOT-A-QUOTATION	PROOF.md:150	carried by $\mathop{\mathrm{Int}}\Omega$	[mention of the wording of our sub-reading (Pot-carried)]
+NOT-A-QUOTATION	PROOF.md:150	support in $\mathop{\mathrm{Int}}\Omega$	[mention of the wording of our sub-reading (Pot-open)]
+MATCH	PROOF.md:151	a finite, compactly supported positive Borel measure $\mu$
+MATCH	PROOF.md:156	the Green's function $g$
+NOT-A-QUOTATION	PROOF.md:156	some candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:156	every candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:156	some candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:160	the Green's function $g$
+MATCH	PROOF.md:165	the Green's function
+NOT-A-QUOTATION	PROOF.md:166	Uniqueness without the book	[title of a paragraph of PROOF.md (after P5)]
+MATCH	PROOF.md:168	the Green's function $g$
+MATCH	PROOF.md:169	the Green's function $g$
+MATCH	PROOF.md:169	logarithmic growth
+MATCH	PROOF.md:169	outside $\Omega$
+MATCH	PROOF.md:169	outside $\Omega$
+MATCH	PROOF.md:173	the outside of the polygon
+MATCH	PROOF.md:174	harmonic
+MATCH	PROOF.md:174	harmonic
+MATCH	PROOF.md:174	harmonic
+MATCH	PROOF.md:175	the outside of the polygon
+MATCH	PROOF.md:175	the outside of the polygon
+MATCH	PROOF.md:175	the outside of the polygon
+MATCH	PROOF.md:175	the Green's function $g$
+MATCH	PROOF.md:180	the Green's function $g$
+NOT-A-QUOTATION	PROOF.md:180	vacuous	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:180	no literal truth value	[label of an evaluation (R0, R2, R6)]
+NOT-A-QUOTATION	PROOF.md:180	false	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:181	All convex polygons satisfy
+NOT-A-QUOTATION	PROOF.md:181	some presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:181	every presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:181	every presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:181	vacuous	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:181	false	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:181	false	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:181	vacuous	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:181	no literal truth value	[label of an evaluation (R0, R2, R6)]
+MATCH	PROOF.md:182	gradient
+MATCH	PROOF.md:182	distinct
+NOT-A-QUOTATION	PROOF.md:183	every candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:184	some candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:185	every candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:187	distinct
+MATCH	PROOF.md:189	distinct
+NOT-A-QUOTATION	PROOF.md:190	Every candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:190	some candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:190	distinct
+NOT-A-QUOTATION	PROOF.md:190	some presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:190	some presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:190	every presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:190	every candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:190	some candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:190	false	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:196	the component of $\mathbb C\setminus(\ell_{i}\cup\ell_{j})$ that contains $\Omega$
+NOT-A-QUOTATION	PROOF.md:196	the component of $\mathbb C\setminus(\ell_{i}\cup\ell_{j})$ that contains $\mathop{\mathrm{Int}}\Omega$	[our labelled variant of Huang's phrase (R0), not a quotation]
+NOT-A-QUOTATION	PROOF.md:196	the component of $\mathbb C\setminus(\ell_{i}\cup\ell_{j})$ that meets $\Omega$	[our labelled variant of Huang's phrase (R0), not a quotation]
+MATCH	PROOF.md:196	vertices
+MATCH	PROOF.md:196	distinct
+NOT-A-QUOTATION	PROOF.md:196	some presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:196	gradient
+MATCH	PROOF.md:196	parallel
+MATCH	PROOF.md:196	logarithmic growth
+NOT-A-QUOTATION	PROOF.md:196	every candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:196	some candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:196	some candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:198	every presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:198	the component of $\mathbb C\setminus(\ell_{i}\cup\ell_{j})$ that contains $\Omega$
+NOT-A-QUOTATION	PROOF.md:198	vacuous	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:198	false	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:198	the Green's function $g$
+NOT-A-QUOTATION	PROOF.md:198	every presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:198	every candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:198	every candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:198	distinct
+NOT-A-QUOTATION	PROOF.md:198	every candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:198	some candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:198	distinct
+NOT-A-QUOTATION	PROOF.md:205	every candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:206	every candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:206	some candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:207	some candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:207	every presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:208	every candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:208	some candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:215	harmonic
+MATCH	PROOF.md:217	outside $\Omega$
+MATCH	PROOF.md:219	capacity
+MATCH	PROOF.md:220	Riemann mapping function
+MATCH	PROOF.md:221	the outside of the polygon
+NOT-A-QUOTATION	PROOF.md:222	every presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:273	gradient
+NOT-A-QUOTATION	PROOF.md:330	nearly everywhere	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:330	Removing the point $\infty$	[title of a paragraph of PROOF.md (Lemma P(a))]
+NOT-A-QUOTATION	PROOF.md:582	RSD	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:640	Given a convex polygon $\Omega$ that satisfies the strict descent condition, the following conditions hold:
+MATCH	PROOF.md:640	Therefore the condition of strict descent as in Definition 1.3 implies that on $S_{i,j}\setminus m_{i,j}$ , $\
+NOT-A-QUOTATION	PROOF.md:668	false	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:668	no literal truth value	[label of an evaluation (R0, R2, R6)]
+NOT-A-QUOTATION	PROOF.md:668	vacuous	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:668	every candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:668	some candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:668	every presentation	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:726	Credit lines for the classical ingredients	[title of a section of GATE-CHECK-LEMMA-U-2026-11-28.md, not Huang]
+NOT-A-QUOTATION	PROOF.md:734	vacuous	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:734	no literal truth value	[label of an evaluation (R0, R2, R6)]
+NOT-A-QUOTATION	PROOF.md:734	false	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:734	gradient
+NOT-A-QUOTATION	PROOF.md:734	every candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+NOT-A-QUOTATION	PROOF.md:734	some candidate	[mention of a term or label (fewer than four words, no formula), not a quotation]
+MATCH	PROOF.md:740	instead of proving the condition
+SUMMARY MATCH=144 MATCH-HTML=1 NOT-A-QUOTATION=114 UNEXPLAINED=0
+# exit status 0

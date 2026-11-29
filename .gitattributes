@@ -1,0 +1,6 @@
+# Keep the proof file, the source copy, the scripts and every archived output byte-exact
+# (no line-ending conversion), so that the recorded SHA-256 values and the byte-exact
+# rerun of the quotation check hold on every platform.
+proof/** -text
+reruns/** -text
+*.pdf binary
